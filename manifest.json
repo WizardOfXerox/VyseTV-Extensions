@@ -1,0 +1,462 @@
+{
+  "name": "VyseTV Extensions (All Scrapers)",
+  "scrapers": [
+    {
+      "id": "kissasian",
+      "name": "KissAsian",
+      "version": "1.0.1",
+      "filename": "kissasian/kissasian.js",
+      "enabled": true,
+      "supportedTypes": [
+        "series",
+        "movie"
+      ],
+      "contentLanguage": [
+        "en",
+        "ko",
+        "zh",
+        "ja",
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "kissasian_kdrama",
+          "name": "Korean Drama",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "South Korea",
+                "China",
+                "Japan",
+                "Thailand",
+                "Taiwan",
+                "Hong Kong",
+                "Philippines"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kissasian_cdrama",
+          "name": "Chinese & Asian Drama",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "China",
+                "South Korea",
+                "Japan",
+                "Thailand",
+                "Taiwan",
+                "Hong Kong",
+                "Philippines"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xoxocomic",
+      "name": "XoxoComic",
+      "version": "1.0.1",
+      "filename": "xoxocomic/xoxocomic.js",
+      "enabled": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "xoxocomic_popular",
+          "name": "Popular Comics",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Marvel",
+                "DC Comics",
+                "Dark Horse",
+                "Action",
+                "Adventure",
+                "Anthology",
+                "Comedy",
+                "Crime",
+                "Drama",
+                "Fantasy",
+                "Fighting",
+                "Graphic Novels",
+                "Historical",
+                "Horror",
+                "Leading Ladies",
+                "LGBTQ",
+                "Manga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xoxocomic_hot",
+          "name": "Latest Comics",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Marvel",
+                "DC Comics",
+                "Dark Horse",
+                "Action",
+                "Adventure",
+                "Comedy",
+                "Crime",
+                "Drama",
+                "Fantasy",
+                "Horror",
+                "Manga"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hstream",
+      "name": "HStream",
+      "version": "1.0.4",
+      "filename": "hstream/hstream.js",
+      "enabled": true,
+      "supportedTypes": [
+        "series",
+        "movie"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hstream_popular",
+          "name": "Popular",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "3D",
+                "4K",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Comedy",
+                "Cosplay",
+                "Creampie",
+                "Elf",
+                "Fantasy",
+                "Futanari",
+                "Harem",
+                "Maid",
+                "Milf",
+                "Monster",
+                "Nekomimi",
+                "Ntr",
+                "Nurse",
+                "Pov",
+                "School Girl",
+                "Succubus",
+                "Swim Suit",
+                "Teacher",
+                "Tentacle",
+                "Threesome",
+                "Tsundere",
+                "Uncensored",
+                "Vanilla",
+                "Virgin",
+                "Yuri"
+              ]
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "hstream_latest",
+          "name": "Recently Uploaded",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "3D",
+                "4K",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Comedy",
+                "Cosplay",
+                "Creampie",
+                "Elf",
+                "Fantasy",
+                "Futanari",
+                "Harem",
+                "Maid",
+                "Milf",
+                "Monster",
+                "Nekomimi",
+                "Ntr",
+                "Nurse",
+                "Pov",
+                "School Girl",
+                "Succubus",
+                "Swim Suit",
+                "Teacher",
+                "Tentacle",
+                "Threesome",
+                "Tsundere",
+                "Uncensored",
+                "Vanilla",
+                "Virgin",
+                "Yuri"
+              ]
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaimama",
+      "name": "HentaiMama",
+      "version": "1.0.1",
+      "filename": "hentaimama/hentaimama.js",
+      "enabled": true,
+      "supportedTypes": [
+        "series",
+        "movie"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaimama_latest",
+          "name": "Latest",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Most Viewed",
+                "3D",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Creampie",
+                "Fantasy",
+                "Futanari",
+                "Harem",
+                "Maid",
+                "MILF",
+                "Monster",
+                "NTR",
+                "School Girl",
+                "Uncensored",
+                "Vanilla",
+                "Yuri"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hentaimama_uncensored",
+          "name": "Uncensored",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Most Viewed",
+                "3D",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Creampie",
+                "Fantasy",
+                "Futanari",
+                "Harem",
+                "Maid",
+                "MILF",
+                "Monster",
+                "NTR",
+                "School Girl",
+                "Vanilla",
+                "Yuri"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nhentai",
+      "name": "nHentai",
+      "version": "1.0.1",
+      "filename": "nhentai/nhentai.js",
+      "enabled": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "nhentai_english",
+          "name": "English Doujin",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "English",
+                "Japanese",
+                "Chinese",
+                "Full Color",
+                "Uncensored",
+                "Big Breasts",
+                "MILF",
+                "Sole Female",
+                "Harem",
+                "Ahegao",
+                "Netorare",
+                "3D",
+                "Schoolgirl Uniform",
+                "Femdom",
+                "Yuri"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nhentai_popular",
+          "name": "All Latest",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "English",
+                "Japanese",
+                "Chinese",
+                "Full Color",
+                "Uncensored",
+                "Big Breasts",
+                "MILF",
+                "Sole Female",
+                "Harem",
+                "Ahegao",
+                "Netorare",
+                "3D",
+                "Schoolgirl Uniform",
+                "Femdom",
+                "Yuri"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

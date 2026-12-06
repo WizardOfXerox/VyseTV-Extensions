@@ -1,0 +1,75 @@
+{
+  "name": "nHentai Extension",
+  "scrapers": [
+    {
+      "id": "nhentai",
+      "name": "nHentai",
+      "version": "1.0.1",
+      "filename": "nhentai.js",
+      "enabled": true,
+      "supportedTypes": ["manga"],
+      "contentLanguage": ["en", "ja"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "nhentai_english",
+          "name": "English Doujin",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "English",
+                "Japanese",
+                "Chinese",
+                "Full Color",
+                "Uncensored",
+                "Big Breasts",
+                "MILF",
+                "Sole Female",
+                "Harem",
+                "Ahegao",
+                "Netorare",
+                "3D",
+                "Schoolgirl Uniform",
+                "Femdom",
+                "Yuri"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nhentai_popular",
+          "name": "All Latest",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "English",
+                "Japanese",
+                "Chinese",
+                "Full Color",
+                "Uncensored",
+                "Big Breasts",
+                "MILF",
+                "Sole Female",
+                "Harem",
+                "Ahegao",
+                "Netorare",
+                "3D",
+                "Schoolgirl Uniform",
+                "Femdom",
+                "Yuri"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

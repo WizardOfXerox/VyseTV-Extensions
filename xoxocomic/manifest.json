@@ -1,0 +1,73 @@
+{
+  "name": "XoxoComic Extension",
+  "scrapers": [
+    {
+      "id": "xoxocomic",
+      "name": "XoxoComic",
+      "version": "1.0.1",
+      "filename": "xoxocomic.js",
+      "enabled": true,
+      "supportedTypes": ["manga"],
+      "contentLanguage": ["en"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "xoxocomic_popular",
+          "name": "Popular Comics",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Marvel",
+                "DC Comics",
+                "Dark Horse",
+                "Action",
+                "Adventure",
+                "Anthology",
+                "Comedy",
+                "Crime",
+                "Drama",
+                "Fantasy",
+                "Fighting",
+                "Graphic Novels",
+                "Historical",
+                "Horror",
+                "Leading Ladies",
+                "LGBTQ",
+                "Manga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xoxocomic_hot",
+          "name": "Latest Comics",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Marvel",
+                "DC Comics",
+                "Dark Horse",
+                "Action",
+                "Adventure",
+                "Comedy",
+                "Crime",
+                "Drama",
+                "Fantasy",
+                "Horror",
+                "Manga"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

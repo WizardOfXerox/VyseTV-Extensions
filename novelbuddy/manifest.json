@@ -1,0 +1,15 @@
+{
+  "name": "NovelBuddy Extension",
+  "plugins": [
+    {
+      "id": "novelbuddy",
+      "name": "NovelBuddy",
+      "version": "1.0.1",
+      "types": ["novel"],
+      "novel": true,
+      "lang": "English",
+      "site": "https://novelbuddy.com",
+      "url": "novelbuddy.js"
+    }
+  ]
+}

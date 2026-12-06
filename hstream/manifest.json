@@ -1,0 +1,109 @@
+{
+  "name": "HStream Extension",
+  "scrapers": [
+    {
+      "id": "hstream",
+      "name": "HStream",
+      "version": "1.0.4",
+      "filename": "hstream.js",
+      "enabled": true,
+      "supportedTypes": ["series", "movie"],
+      "contentLanguage": ["en", "ja"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "hstream_popular",
+          "name": "Popular",
+          "type": "series",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "3D",
+                "4K",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Comedy",
+                "Cosplay",
+                "Creampie",
+                "Elf",
+                "Fantasy",
+                "Futanari",
+                "Harem",
+                "Maid",
+                "Milf",
+                "Monster",
+                "Nekomimi",
+                "Ntr",
+                "Nurse",
+                "Pov",
+                "School Girl",
+                "Succubus",
+                "Swim Suit",
+                "Teacher",
+                "Tentacle",
+                "Threesome",
+                "Tsundere",
+                "Uncensored",
+                "Vanilla",
+                "Virgin",
+                "Yuri"
+              ]
+            },
+            { "name": "skip", "isRequired": false }
+          ]
+        },
+        {
+          "id": "hstream_latest",
+          "name": "Recently Uploaded",
+          "type": "series",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "3D",
+                "4K",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Comedy",
+                "Cosplay",
+                "Creampie",
+                "Elf",
+                "Fantasy",
+                "Futanari",
+                "Harem",
+                "Maid",
+                "Milf",
+                "Monster",
+                "Nekomimi",
+                "Ntr",
+                "Nurse",
+                "Pov",
+                "School Girl",
+                "Succubus",
+                "Swim Suit",
+                "Teacher",
+                "Tentacle",
+                "Threesome",
+                "Tsundere",
+                "Uncensored",
+                "Vanilla",
+                "Virgin",
+                "Yuri"
+              ]
+            },
+            { "name": "skip", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

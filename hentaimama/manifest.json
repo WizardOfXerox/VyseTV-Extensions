@@ -1,0 +1,80 @@
+{
+  "name": "HentaiMama Extension",
+  "scrapers": [
+    {
+      "id": "hentaimama",
+      "name": "HentaiMama",
+      "version": "1.0.1",
+      "filename": "hentaimama.js",
+      "enabled": true,
+      "supportedTypes": ["series", "movie"],
+      "contentLanguage": ["en", "ja"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "hentaimama_latest",
+          "name": "Latest",
+          "type": "series",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Most Viewed",
+                "3D",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Creampie",
+                "Fantasy",
+                "Futanari",
+                "Harem",
+                "Maid",
+                "MILF",
+                "Monster",
+                "NTR",
+                "School Girl",
+                "Uncensored",
+                "Vanilla",
+                "Yuri"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hentaimama_uncensored",
+          "name": "Uncensored",
+          "type": "series",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Most Viewed",
+                "3D",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Creampie",
+                "Fantasy",
+                "Futanari",
+                "Harem",
+                "Maid",
+                "MILF",
+                "Monster",
+                "NTR",
+                "School Girl",
+                "Vanilla",
+                "Yuri"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

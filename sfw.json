@@ -1,0 +1,160 @@
+{
+  "name": "VyseTV Extensions (SFW Scrapers)",
+  "scrapers": [
+    {
+      "id": "kissasian",
+      "name": "KissAsian",
+      "version": "1.0.1",
+      "filename": "kissasian/kissasian.js",
+      "enabled": true,
+      "supportedTypes": [
+        "series",
+        "movie"
+      ],
+      "contentLanguage": [
+        "en",
+        "ko",
+        "zh",
+        "ja",
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "kissasian_kdrama",
+          "name": "Korean Drama",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "South Korea",
+                "China",
+                "Japan",
+                "Thailand",
+                "Taiwan",
+                "Hong Kong",
+                "Philippines"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kissasian_cdrama",
+          "name": "Chinese & Asian Drama",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "China",
+                "South Korea",
+                "Japan",
+                "Thailand",
+                "Taiwan",
+                "Hong Kong",
+                "Philippines"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xoxocomic",
+      "name": "XoxoComic",
+      "version": "1.0.1",
+      "filename": "xoxocomic/xoxocomic.js",
+      "enabled": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "xoxocomic_popular",
+          "name": "Popular Comics",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Marvel",
+                "DC Comics",
+                "Dark Horse",
+                "Action",
+                "Adventure",
+                "Anthology",
+                "Comedy",
+                "Crime",
+                "Drama",
+                "Fantasy",
+                "Fighting",
+                "Graphic Novels",
+                "Historical",
+                "Horror",
+                "Leading Ladies",
+                "LGBTQ",
+                "Manga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xoxocomic_hot",
+          "name": "Latest Comics",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Marvel",
+                "DC Comics",
+                "Dark Horse",
+                "Action",
+                "Adventure",
+                "Comedy",
+                "Crime",
+                "Drama",
+                "Fantasy",
+                "Horror",
+                "Manga"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
