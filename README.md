@@ -8,14 +8,15 @@ Paste any `manifest.json` link below into **VyseTV → Settings → Addons** (or
 
 | Bundle | Includes | Install URL |
 | --- | --- | --- |
-| **All Video & Comic Scrapers** | KissAsian, XoxoComic, HStream, HentaiMama, nHentai | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/manifest.json` |
-| **SFW Scrapers Only** | KissAsian, XoxoComic | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/sfw.json` |
+| **All Video & Comic Scrapers** | AnimeXin, KissAsian, XoxoComic, HStream, HentaiMama, nHentai | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/manifest.json` |
+| **SFW Scrapers Only** | AnimeXin, KissAsian, XoxoComic | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/sfw.json` |
 | **Light Novels** | NovelBuddy | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/novels.json` |
 
 ## Individual Extensions
 
 | Extension | Category | Features | Install URL |
 | --- | --- | --- | --- |
+| **AnimeXin** | Donghua & Anime (`series`, `movie`) | Ongoing, Latest & Movie catalogs, genre filters, Dailymotion HLS, Odysee MP4, Ok.ru streams | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/animexin/manifest.json` |
 | **KissAsian** | Asian Drama (`series`, `movie`) | Korean & Chinese/Asian catalogs, country filters, multi-CDN HLS, SRT/VTT subtitles | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/kissasian/manifest.json` |
 | **XoxoComic** | Comics (`manga`) | Popular & Latest comics, publisher/genre filters (`Marvel`, `DC Comics`, `Manga`, etc.) | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/xoxocomic/manifest.json` |
 | **NovelBuddy** | Light Novels (`novel`) | Popular/Latest/Search, sort/status/genre filters, chapter HTML extraction | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/novelbuddy/manifest.json` |

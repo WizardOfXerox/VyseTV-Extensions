@@ -157,6 +157,132 @@
       ]
     },
     {
+      "id": "animexin",
+      "name": "AnimeXin",
+      "version": "1.0.2",
+      "filename": "animexin/animexin.js",
+      "enabled": true,
+      "supportedTypes": [
+        "series",
+        "movie"
+      ],
+      "contentLanguage": [
+        "en",
+        "id",
+        "zh",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "animexin_ongoing",
+          "name": "Ongoing Donghua",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Action",
+                "Adventure",
+                "Chinese Style",
+                "Comedy",
+                "Cultivation",
+                "Demons",
+                "Drama",
+                "Fantasy",
+                "Historical",
+                "Isekai",
+                "Magic",
+                "Martial Arts",
+                "Mystery",
+                "Romance",
+                "School",
+                "Sci-Fi",
+                "Shounen",
+                "Supernatural",
+                "Suspense",
+                "Thriller"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "animexin_latest",
+          "name": "Latest Donghua & Anime",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Action",
+                "Adventure",
+                "Chinese Style",
+                "Comedy",
+                "Cultivation",
+                "Demons",
+                "Drama",
+                "Fantasy",
+                "Historical",
+                "Isekai",
+                "Magic",
+                "Martial Arts",
+                "Mystery",
+                "Romance",
+                "School",
+                "Sci-Fi",
+                "Shounen",
+                "Supernatural",
+                "Suspense",
+                "Thriller"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "animexin_movies",
+          "name": "Donghua Movies",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Action",
+                "Adventure",
+                "Chinese Style",
+                "Comedy",
+                "Cultivation",
+                "Drama",
+                "Fantasy",
+                "Historical",
+                "Martial Arts",
+                "Romance",
+                "Supernatural"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "hstream",
       "name": "HStream",
       "version": "1.0.4",

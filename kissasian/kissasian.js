@@ -212,15 +212,21 @@ async function getMeta(args) {
 }
 
 async function resolveEpisodeSlug(query) {
-  if (query && query.ownId) {
-    var own = String(query.ownId);
+  var own = query && query.ownId ? String(query.ownId).trim() : '';
+  if (own && !/^\d+$/.test(own) && !/^tt\d+$/i.test(own)) {
     if (own.indexOf('::') >= 0) return own.split('::')[1];
     return episodeSlug(own);
   }
   var title = String((query && (query.title || query.name)) || '').trim();
   if (!title) return '';
   var cat = await getCatalog({ search: title });
-  var hit = cat.metas && cat.metas[0];
+  var metas = (cat && cat.metas) || [];
+  var hit =
+    typeof rankMatches === 'function'
+      ? (rankMatches(metas, query, function (m) {
+          return m.name;
+        }) || [])[0] || null
+      : metas[0] || null;
   if (!hit) return '';
   var epNum = Number((query && query.episode) || 1);
   var metaRes = await getMeta({ id: hit.id });
@@ -259,10 +265,12 @@ async function fetchSubtitles(subApi, embUrl) {
   }
 }
 
-async function getStreams(idOrQuery, mediaType, season, episode) {
+async function getStreams(idOrQuery, mediaType, season, episode, fullQuery) {
   var query =
     typeof idOrQuery === 'object' && idOrQuery !== null
       ? idOrQuery
+      : fullQuery && typeof fullQuery === 'object'
+      ? fullQuery
       : { ownId: idOrQuery, type: mediaType, season: season, episode: episode };
   try {
     var epSlug = await resolveEpisodeSlug(query);
