@@ -324,6 +324,16 @@ function audioFromLabel(label) {
   return undefined;
 }
 
+async function probeStreamOk(url, headers) {
+  try {
+    var h = Object.assign({ 'User-Agent': UA, Range: 'bytes=0-64' }, headers || {});
+    var r = await http(url, { method: 'GET', headers: h, timeout: 6000 });
+    return r.status === 200 || r.status === 206;
+  } catch (_) {
+    return false;
+  }
+}
+
 async function resolveDailymotion(embedUrl, label) {
   var m = /[?&]video=([a-zA-Z0-9]+)|\/embed\/video\/([a-zA-Z0-9]+)|\/video\/([a-zA-Z0-9]+)/.exec(
     embedUrl
@@ -338,6 +348,20 @@ async function resolveDailymotion(embedUrl, label) {
   if (r.status !== 200 || !r.text) return [];
   try {
     var j = JSON.parse(r.text);
+    if (j.error) return [];
+    var subs = [];
+    var subMap = (j.subtitles && j.subtitles.data) || {};
+    var subKeys = Object.keys(subMap);
+    for (var si = 0; si < subKeys.length; si++) {
+      var sk = subKeys[si];
+      var sItem = subMap[sk];
+      if (!sItem || !Array.isArray(sItem.urls) || !sItem.urls.length) continue;
+      subs.push({
+        url: sItem.urls[0],
+        lang: sk,
+        label: sItem.label || sk.toUpperCase()
+      });
+    }
     var quals = j.qualities || {};
     var order = ['2160', '1440', '1080', '720', '480', 'auto'];
     for (var i = 0; i < order.length; i++) {
@@ -347,6 +371,11 @@ async function resolveDailymotion(embedUrl, label) {
       for (var k = 0; k < arr.length; k++) {
         var u = arr[k].url;
         if (!u) continue;
+        var hdrs = {
+          Referer: 'https://www.dailymotion.com/',
+          Origin: 'https://www.dailymotion.com'
+        };
+        if (!(await probeStreamOk(u, hdrs))) continue;
         return [
           {
             name: 'AnimeXin · Dailymotion',
@@ -355,10 +384,8 @@ async function resolveDailymotion(embedUrl, label) {
             type: 'hls',
             quality: qKey === 'auto' ? 'Auto' : qKey + 'p',
             audio: audioFromLabel(label),
-            headers: {
-              Referer: 'https://www.dailymotion.com/',
-              Origin: 'https://www.dailymotion.com'
-            }
+            headers: hdrs,
+            subtitles: subs.length ? subs : undefined
           }
         ];
       }
@@ -379,6 +406,7 @@ async function resolveOdysee(embedUrl, label) {
   );
   if (!m) return [];
   var u = decodeEntities(m[1]);
+  if (!(await probeStreamOk(u))) return [];
   return [
     {
       name: 'AnimeXin · Odysee',
@@ -402,34 +430,37 @@ async function resolveOkRu(embedUrl, label) {
   if (!m) return [];
   try {
     var outer = JSON.parse(decodeEntities(m[1]));
-    var meta = JSON.parse((outer.flashvars && outer.flashvars.metadata) || '{}');
+    var rawMeta = outer && outer.flashvars && outer.flashvars.metadata;
+    var meta = typeof rawMeta === 'string' ? JSON.parse(rawMeta) : rawMeta || {};
     var out = [];
+    if (Array.isArray(meta.videos)) {
+      var rankQ = { full: '1080p', hd: '720p', sd: '480p', low: '360p', lowest: '240p', mobile: '144p' };
+      for (var i = meta.videos.length - 1; i >= 0; i--) {
+        var v = meta.videos[i];
+        if (!v || !v.url) continue;
+        var qName = String(v.name || '').toLowerCase();
+        if (qName === 'mobile' || qName === 'lowest') continue;
+        out.push({
+          name: 'AnimeXin · Ok.ru',
+          title: (label || 'Ok.ru') + ' (' + (rankQ[qName] || 'HD') + ' MP4)',
+          url: v.url,
+          type: 'mp4',
+          quality: rankQ[qName] || qName.toUpperCase() || 'HD',
+          audio: audioFromLabel(label),
+          headers: { 'User-Agent': UA, Referer: 'https://ok.ru/' }
+        });
+      }
+    }
     if (meta.hlsManifestUrl) {
       out.push({
-        name: 'AnimeXin · Ok.ru',
-        title: label || 'Ok.ru HLS',
+        name: 'AnimeXin · Ok.ru HLS',
+        title: (label || 'Ok.ru') + ' (HLS)',
         url: meta.hlsManifestUrl,
         type: 'hls',
         quality: 'Auto',
         audio: audioFromLabel(label),
-        headers: { Referer: 'https://ok.ru/' }
+        headers: { 'User-Agent': UA, Referer: 'https://ok.ru/' }
       });
-    }
-    if (Array.isArray(meta.videos)) {
-      for (var i = meta.videos.length - 1; i >= 0; i--) {
-        var v = meta.videos[i];
-        if (!v || !v.url) continue;
-        out.push({
-          name: 'AnimeXin · Ok.ru',
-          title: label || 'Ok.ru MP4',
-          url: v.url,
-          type: 'mp4',
-          quality: v.name ? String(v.name).toUpperCase() : 'HD',
-          audio: audioFromLabel(label),
-          headers: { Referer: 'https://ok.ru/' }
-        });
-        break;
-      }
     }
     return out;
   } catch (_) {
@@ -437,11 +468,55 @@ async function resolveOkRu(embedUrl, label) {
   }
 }
 
+async function resolveDood(embedUrl, label) {
+  var originMatch = /^(https?:\/\/[^/]+)/i.exec(embedUrl);
+  if (!originMatch) return [];
+  var origin = originMatch[1];
+  var r = await http(embedUrl, {
+    method: 'GET',
+    headers: { 'User-Agent': UA, Referer: BASES[0] + '/' },
+    timeout: 10000
+  });
+  if (r.status !== 200 || !r.text) return [];
+  var pMatch = /\/pass_md5\/([^'"\s<>]+)/.exec(r.text);
+  if (!pMatch) return [];
+  var passRes = await http(origin + pMatch[0], {
+    method: 'GET',
+    headers: { 'User-Agent': UA, Referer: embedUrl },
+    timeout: 10000
+  });
+  if (passRes.status !== 200 || !passRes.text || passRes.text.indexOf('http') !== 0) return [];
+  var tokMatch = /[?&]token=([a-zA-Z0-9_-]+)/.exec(r.text);
+  var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  var salt = '';
+  for (var i = 0; i < 10; i++) salt += chars.charAt(Math.floor(Math.random() * chars.length));
+  var finalUrl =
+    passRes.text.trim() +
+    salt +
+    (tokMatch ? '?token=' + tokMatch[1] + '&expiry=' + Date.now() : '');
+  var hdrs = { Referer: origin + '/' };
+  if (!(await probeStreamOk(finalUrl, hdrs))) return [];
+  return [
+    {
+      name: 'AnimeXin · Dood',
+      title: label || 'Dood MP4',
+      url: finalUrl,
+      type: 'mp4',
+      quality: 'HD',
+      audio: audioFromLabel(label),
+      headers: hdrs
+    }
+  ];
+}
+
 async function resolveMirror(mirror) {
   var u = mirror.embedUrl;
   if (/dailymotion\.com|dai\.ly/i.test(u)) return resolveDailymotion(u, mirror.label);
   if (/odysee\.com/i.test(u)) return resolveOdysee(u, mirror.label);
   if (/ok\.ru|odnoklassniki\.ru/i.test(u)) return resolveOkRu(u, mirror.label);
+  if (/dood|d000d|ds2play|my3cloud|playmogo/i.test(u) || /\bdood\b/i.test(mirror.label || '')) {
+    return resolveDood(u, mirror.label);
+  }
   return [];
 }
 
@@ -518,7 +593,7 @@ async function getStreams(idOrQuery, mediaType, season, episode, fullQuery) {
     if (!mirrors.length) return [];
 
     var lists = await Promise.all(
-      mirrors.slice(0, 12).map(function (m) {
+      mirrors.slice(0, 20).map(function (m) {
         return resolveMirror(m);
       })
     );

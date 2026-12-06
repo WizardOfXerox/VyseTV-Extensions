@@ -1,0 +1,65 @@
+{
+  "name": "ReelShort Short Dramas",
+  "scrapers": [
+    {
+      "id": "reelshort",
+      "name": "ReelShort",
+      "version": "1.0.0",
+      "filename": "reelshort.js",
+      "enabled": true,
+      "supportedTypes": ["shorts", "series"],
+      "contentLanguage": ["en"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "reelshort_trending",
+          "name": "Trending Short Dramas",
+          "type": "shorts",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Romance",
+                "Workplace & Business",
+                "Female Empowerment",
+                "Family Drama",
+                "Action",
+                "Comedy",
+                "Horror & Paranormal",
+                "Mafia",
+                "Military & Spy",
+                "Supernatural Powers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reelshort_all",
+          "name": "All Short Dramas",
+          "type": "shorts",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Romance",
+                "Workplace & Business",
+                "Female Empowerment",
+                "Family Drama",
+                "Action",
+                "Comedy",
+                "Horror & Paranormal",
+                "Mafia",
+                "Military & Spy",
+                "Supernatural Powers"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "name": "DramaBox Short Dramas",
+  "scrapers": [
+    {
+      "id": "dramabox",
+      "name": "DramaBox",
+      "version": "1.0.0",
+      "filename": "dramabox.js",
+      "enabled": true,
+      "supportedTypes": ["shorts", "series"],
+      "contentLanguage": ["en"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "dramabox_latest",
+          "name": "New Short Dramas",
+          "type": "shorts",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Revenge",
+                "Werewolves",
+                "CEO",
+                "Contract Marriage",
+                "Secret Identity",
+                "Sudden Wealth",
+                "Love Triangle",
+                "Cinderella",
+                "Underdog Rise",
+                "Avenge",
+                "Paranormal"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dramabox_all",
+          "name": "All Short Dramas",
+          "type": "shorts",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Revenge",
+                "Werewolves",
+                "CEO",
+                "Contract Marriage",
+                "Secret Identity",
+                "Sudden Wealth",
+                "Love Triangle",
+                "Cinderella",
+                "Underdog Rise",
+                "Avenge",
+                "Paranormal"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
