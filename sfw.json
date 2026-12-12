@@ -516,6 +516,235 @@
           ]
         }
       ]
+    },
+    {
+      "id": "kisskh",
+      "name": "KissKH",
+      "version": "1.0.0",
+      "filename": "kisskh/kisskh.js",
+      "enabled": true,
+      "supportedTypes": [
+        "series",
+        "movie"
+      ],
+      "contentLanguage": [
+        "en",
+        "ko",
+        "zh",
+        "ja",
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "kisskh_series",
+          "name": "Dramas & Series (KissKH)",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "South Korea",
+                "China",
+                "Thailand",
+                "Japan",
+                "Taiwan",
+                "Hong Kong",
+                "Philippines",
+                "Malaysia"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kisskh_movies",
+          "name": "Movies (KissKH)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "South Korea",
+                "China",
+                "Thailand",
+                "Japan",
+                "Taiwan",
+                "Hong Kong"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kisskh_anime",
+          "name": "Anime (KissKH)",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "donghuastream",
+      "name": "DonghuaStream",
+      "version": "1.0.0",
+      "filename": "donghuastream/donghuastream.js",
+      "enabled": true,
+      "supportedTypes": [
+        "series",
+        "movie"
+      ],
+      "contentLanguage": [
+        "en",
+        "zh"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "donghuastream_latest",
+          "name": "Latest Donghua",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Action",
+                "Adventure",
+                "Cultivation",
+                "Drama",
+                "Fantasy",
+                "Historical",
+                "Martial Arts",
+                "Mystery",
+                "Romance",
+                "Sci-Fi",
+                "Supernatural"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "donghuastream_ongoing",
+          "name": "Ongoing Donghua",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "donghuastream_movies",
+          "name": "Donghua Movies",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mangapill",
+      "name": "MangaPill",
+      "version": "1.0.0",
+      "filename": "mangapill/mangapill.js",
+      "enabled": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "mangapill_popular",
+          "name": "Popular Manga",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Action",
+                "Adventure",
+                "Comedy",
+                "Drama",
+                "Fantasy",
+                "Horror",
+                "Mystery",
+                "Psychological",
+                "Romance",
+                "Sci-Fi",
+                "Seinen",
+                "Shounen",
+                "Slice of Life",
+                "Supernatural"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mangapill_latest",
+          "name": "Latest Chapters",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "mangapill_new",
+          "name": "New Manga",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
     }
   ]
 }

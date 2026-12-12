@@ -1,0 +1,43 @@
+{
+  "name": "KissKH Extension",
+  "scrapers": [
+    {
+      "id": "kisskh",
+      "name": "KissKH",
+      "version": "1.0.0",
+      "filename": "kisskh.js",
+      "enabled": true,
+      "supportedTypes": ["series", "movie"],
+      "contentLanguage": ["en", "ko", "zh", "ja", "th"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "kisskh_series",
+          "name": "Dramas & Series (KissKH)",
+          "type": "series",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "genre", "isRequired": false, "options": ["South Korea", "China", "Thailand", "Japan", "Taiwan", "Hong Kong", "Philippines", "Malaysia"] }
+          ]
+        },
+        {
+          "id": "kisskh_movies",
+          "name": "Movies (KissKH)",
+          "type": "movie",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "genre", "isRequired": false, "options": ["South Korea", "China", "Thailand", "Japan", "Taiwan", "Hong Kong"] }
+          ]
+        },
+        {
+          "id": "kisskh_anime",
+          "name": "Anime (KissKH)",
+          "type": "series",
+          "extra": [
+            { "name": "search", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

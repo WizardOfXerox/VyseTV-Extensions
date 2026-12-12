@@ -1,0 +1,42 @@
+{
+  "name": "DonghuaStream Extension",
+  "scrapers": [
+    {
+      "id": "donghuastream",
+      "name": "DonghuaStream",
+      "version": "1.0.0",
+      "filename": "donghuastream.js",
+      "enabled": true,
+      "supportedTypes": ["series", "movie"],
+      "contentLanguage": ["en", "zh"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "donghuastream_latest",
+          "name": "Latest Donghua",
+          "type": "series",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "genre", "isRequired": false, "options": ["Action", "Adventure", "Cultivation", "Drama", "Fantasy", "Historical", "Martial Arts", "Mystery", "Romance", "Sci-Fi", "Supernatural"] }
+          ]
+        },
+        {
+          "id": "donghuastream_ongoing",
+          "name": "Ongoing Donghua",
+          "type": "series",
+          "extra": [
+            { "name": "search", "isRequired": false }
+          ]
+        },
+        {
+          "id": "donghuastream_movies",
+          "name": "Donghua Movies",
+          "type": "movie",
+          "extra": [
+            { "name": "search", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

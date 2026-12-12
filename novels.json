@@ -12,6 +12,18 @@
       "lang": "English",
       "site": "https://novelbuddy.com",
       "url": "novelbuddy/novelbuddy.js"
+    },
+    {
+      "id": "fictionzone",
+      "name": "Fiction Zone",
+      "version": "1.1.1",
+      "types": [
+        "novel"
+      ],
+      "novel": true,
+      "lang": "English",
+      "site": "https://fictionzone.net",
+      "url": "fictionzone/fictionzone.js"
     }
   ]
 }

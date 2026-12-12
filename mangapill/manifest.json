@@ -1,0 +1,42 @@
+{
+  "name": "MangaPill Extension",
+  "scrapers": [
+    {
+      "id": "mangapill",
+      "name": "MangaPill",
+      "version": "1.0.0",
+      "filename": "mangapill.js",
+      "enabled": true,
+      "supportedTypes": ["manga"],
+      "contentLanguage": ["en"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "mangapill_popular",
+          "name": "Popular Manga",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "genre", "isRequired": false, "options": ["Action", "Adventure", "Comedy", "Drama", "Fantasy", "Horror", "Mystery", "Psychological", "Romance", "Sci-Fi", "Seinen", "Shounen", "Slice of Life", "Supernatural"] }
+          ]
+        },
+        {
+          "id": "mangapill_latest",
+          "name": "Latest Chapters",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false }
+          ]
+        },
+        {
+          "id": "mangapill_new",
+          "name": "New Manga",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}
