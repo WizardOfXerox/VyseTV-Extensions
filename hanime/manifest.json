@@ -1,0 +1,84 @@
+{
+  "name": "hanime.tv Extension",
+  "scrapers": [
+    {
+      "id": "hanime",
+      "name": "hanime.tv",
+      "version": "1.0.0",
+      "filename": "hanime.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": ["series", "movie"],
+      "contentLanguage": ["en", "ja"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "hanime_popular",
+          "name": "Popular",
+          "type": "series",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Uncensored",
+                "3D",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Boob Job",
+                "Comedy",
+                "Cosplay",
+                "Creampie",
+                "Dark Skin",
+                "Elf",
+                "Fantasy",
+                "Futanari",
+                "Gangbang",
+                "Harem",
+                "Incest",
+                "Loli",
+                "Maid",
+                "MILF",
+                "Monster",
+                "Neko",
+                "NTR",
+                "Nurse",
+                "POV",
+                "School Girl",
+                "Succubus",
+                "Teacher",
+                "Tentacle",
+                "Tsundere",
+                "Vanilla",
+                "Virgin",
+                "Yuri"
+              ]
+            },
+            { "name": "skip", "isRequired": false }
+          ]
+        },
+        {
+          "id": "hanime_latest",
+          "name": "Latest Uploads",
+          "type": "series",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        },
+        {
+          "id": "hanime_trending",
+          "name": "Most Viewed",
+          "type": "series",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

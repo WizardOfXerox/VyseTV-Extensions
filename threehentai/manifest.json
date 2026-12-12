@@ -1,0 +1,56 @@
+{
+  "name": "3Hentai Extension",
+  "scrapers": [
+    {
+      "id": "threehentai",
+      "name": "3Hentai",
+      "version": "1.0.0",
+      "filename": "threehentai.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": ["manga"],
+      "contentLanguage": ["en", "ja"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "threehentai_english",
+          "name": "English Popular",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "English",
+                "Japanese",
+                "Chinese",
+                "Full Color",
+                "Uncensored",
+                "Big Breasts",
+                "MILF",
+                "Sole Female",
+                "Harem",
+                "Ahegao",
+                "Netorare",
+                "Schoolgirl Uniform",
+                "Femdom",
+                "Yuri"
+              ]
+            },
+            { "name": "skip", "isRequired": false }
+          ]
+        },
+        {
+          "id": "threehentai_all",
+          "name": "All Popular",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Hentai Haven Extension",
+  "scrapers": [
+    {
+      "id": "hentaihaven",
+      "name": "Hentai Haven",
+      "version": "1.0.0",
+      "filename": "hentaihaven.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": ["series", "movie"],
+      "contentLanguage": ["en", "ja"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "hentaihaven_latest",
+          "name": "Latest",
+          "type": "series",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Uncensored",
+                "3D",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Creampie",
+                "Dark Skin",
+                "Elf",
+                "Fantasy",
+                "Futanari",
+                "Harem",
+                "Loli",
+                "Maid",
+                "MILF",
+                "Monster",
+                "NTR",
+                "Nurse",
+                "School Girl",
+                "Tentacle",
+                "Uncensored Hentai",
+                "Vanilla",
+                "Yuri"
+              ]
+            },
+            { "name": "skip", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

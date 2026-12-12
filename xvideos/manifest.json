@@ -1,0 +1,57 @@
+{
+  "name": "XVideos Extension",
+  "scrapers": [
+    {
+      "id": "xvideos",
+      "name": "XVideos",
+      "version": "1.0.0",
+      "filename": "xvideos.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": ["movie", "series"],
+      "contentLanguage": ["en", "all"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "xvideos_best",
+          "name": "Best Videos",
+          "type": "movie",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Amateur",
+                "Anal",
+                "Asian",
+                "Big Tits",
+                "Blowjob",
+                "Cosplay",
+                "Creampie",
+                "Hentai",
+                "Japanese",
+                "Latina",
+                "Lesbian",
+                "MILF",
+                "POV",
+                "Teen",
+                "Threesome"
+              ]
+            },
+            { "name": "skip", "isRequired": false }
+          ]
+        },
+        {
+          "id": "xvideos_new",
+          "name": "New Videos",
+          "type": "movie",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "HentaiEra Extension",
+  "scrapers": [
+    {
+      "id": "hentaiera",
+      "name": "HentaiEra",
+      "version": "1.0.0",
+      "filename": "hentaiera.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": ["manga"],
+      "contentLanguage": ["en", "ja"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "hentaiera_english",
+          "name": "English Galleries",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "English",
+                "Japanese",
+                "Chinese",
+                "Big Breasts",
+                "MILF",
+                "Sole Female",
+                "Full Color",
+                "Uncensored",
+                "Harem",
+                "Ahegao",
+                "Netorare",
+                "Yuri"
+              ]
+            },
+            { "name": "skip", "isRequired": false }
+          ]
+        },
+        {
+          "id": "hentaiera_latest",
+          "name": "All Latest",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

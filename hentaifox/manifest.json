@@ -1,0 +1,54 @@
+{
+  "name": "HentaiFox Extension",
+  "scrapers": [
+    {
+      "id": "hentaifox",
+      "name": "HentaiFox",
+      "version": "1.0.0",
+      "filename": "hentaifox.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": ["manga"],
+      "contentLanguage": ["en", "ja"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "hentaifox_english",
+          "name": "English Galleries",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "English",
+                "Japanese",
+                "Chinese",
+                "Big Breasts",
+                "MILF",
+                "Sole Female",
+                "Full Color",
+                "Uncensored",
+                "Harem",
+                "Ahegao",
+                "Netorare",
+                "Yuri"
+              ]
+            },
+            { "name": "skip", "isRequired": false }
+          ]
+        },
+        {
+          "id": "hentaifox_latest",
+          "name": "All Latest",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

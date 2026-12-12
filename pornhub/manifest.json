@@ -1,0 +1,58 @@
+{
+  "name": "Pornhub Extension",
+  "scrapers": [
+    {
+      "id": "pornhub",
+      "name": "Pornhub",
+      "version": "1.0.0",
+      "filename": "pornhub.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": ["movie", "series"],
+      "contentLanguage": ["en", "all"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "pornhub_popular",
+          "name": "Most Viewed",
+          "type": "movie",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Amateur",
+                "Anal",
+                "Asian",
+                "Big Tits",
+                "Blowjob",
+                "Cosplay",
+                "Creampie",
+                "Hentai",
+                "Japanese",
+                "Latina",
+                "Lesbian",
+                "MILF",
+                "POV",
+                "Public",
+                "Teen",
+                "Threesome"
+              ]
+            },
+            { "name": "skip", "isRequired": false }
+          ]
+        },
+        {
+          "id": "pornhub_latest",
+          "name": "Most Recent",
+          "type": "movie",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}
