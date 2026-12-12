@@ -7,6 +7,7 @@
       "version": "1.0.4",
       "filename": "hstream.js",
       "enabled": true,
+      "adult": true,
       "supportedTypes": ["series", "movie"],
       "contentLanguage": ["en", "ja"],
       "resources": ["catalog", "meta", "stream"],

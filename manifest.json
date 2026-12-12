@@ -523,6 +523,7 @@
       "version": "1.0.4",
       "filename": "hstream/hstream.js",
       "enabled": true,
+      "adult": true,
       "supportedTypes": [
         "series",
         "movie"
@@ -649,6 +650,7 @@
       "version": "1.0.1",
       "filename": "hentaimama/hentaimama.js",
       "enabled": true,
+      "adult": true,
       "supportedTypes": [
         "series",
         "movie"
@@ -740,6 +742,7 @@
       "version": "1.0.1",
       "filename": "nhentai/nhentai.js",
       "enabled": true,
+      "adult": true,
       "supportedTypes": [
         "manga"
       ],
