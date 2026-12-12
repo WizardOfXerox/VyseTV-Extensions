@@ -1,0 +1,88 @@
+{
+  "name": "ShortTV Extension",
+  "scrapers": [
+    {
+      "id": "shorttv",
+      "name": "ShortTV",
+      "version": "1.0.0",
+      "filename": "shorttv.js",
+      "enabled": true,
+      "supportedTypes": [
+        "shorts",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "shorttv_trending",
+          "name": "Trending Short Dramas",
+          "type": "shorts",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Mafia Romance",
+                "Elite Families",
+                "Office Politics",
+                "Celebrities",
+                "Domestic Life",
+                "Family",
+                "School Days",
+                "Cultivation Fantasy",
+                "Future Tech",
+                "Apocalyptic Crisis",
+                "Game World",
+                "Esports",
+                "Era of Change",
+                "Mutation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shorttv_all",
+          "name": "All Short Dramas",
+          "type": "shorts",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Mafia Romance",
+                "Elite Families",
+                "Office Politics",
+                "Celebrities",
+                "Domestic Life",
+                "Family",
+                "School Days",
+                "Cultivation Fantasy",
+                "Future Tech",
+                "Apocalyptic Crisis",
+                "Game World",
+                "Esports",
+                "Era of Change",
+                "Mutation"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -276,12 +276,14 @@ async function getStreams(idOrQuery, mediaType, season, episode, fullQuery) {
     var d = (pp && pp.data) || {};
     var out = [];
     if (d.video_url) {
+      var qLabel = detectQuality(d.video_url);
       out.push({
         name: 'ReelShort · HLS',
-        title: 'Episode ' + (d.serial_number || 1) + ' (HLS)',
+        title: 'Episode ' + (d.serial_number || 1) + ' (' + qLabel + ' HLS)',
         url: d.video_url,
         type: 'hls',
-        quality: 'HD'
+        quality: qLabel,
+        subtitles: extractSubtitles(d)
       });
     }
     return out;
@@ -289,6 +291,34 @@ async function getStreams(idOrQuery, mediaType, season, episode, fullQuery) {
     console.log('[ReelShort] error:', String(e && e.message ? e.message : e));
     return [];
   }
+}
+
+function detectQuality(url) {
+  var u = String(url || '');
+  var m = /[._-](\d{3,4}p)(?:[._/?-]|$)/i.exec(u);
+  if (m) return m[1].toLowerCase();
+  if (/-(?:fhd|1080)(?:[._/?-]|$)/i.test(u)) return '1080p';
+  if (/-(?:hd|720)(?:[._/?-]|$)/i.test(u)) return '720p';
+  if (/-(?:sd|480)(?:[._/?-]|$)/i.test(u)) return 'SD';
+  return 'SD';
+}
+
+function extractSubtitles(d) {
+  var list = (d && (d.subtitle_list || d.subtitles || d.caption_list)) || [];
+  if (!Array.isArray(list)) return undefined;
+  var subs = [];
+  for (var i = 0; i < list.length; i++) {
+    var x = list[i];
+    var u = x && (x.url || x.src || x.file);
+    if (!u || typeof u !== 'string' || !/^https?:\/\//i.test(u)) continue;
+    subs.push({
+      url: u,
+      lang: String(x.lang || x.language || x.srclang || 'en'),
+      label: x.label || x.name ? String(x.label || x.name) : undefined,
+      format: /\.vtt(?:\?|$)/i.test(u) ? 'vtt' : /\.ass(?:\?|$)/i.test(u) ? 'ass' : 'srt'
+    });
+  }
+  return subs.length ? subs : undefined;
 }
 
 if (typeof module !== 'undefined' && module.exports) {

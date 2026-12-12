@@ -103,11 +103,12 @@ async function getCatalog(args) {
   if (search) {
     url = BASE + '/search?searchValue=' + encodeURIComponent(search);
   } else if (genre && GENRE_IDS[genre.toLowerCase()]) {
-    url = BASE + '/genres/' + GENRE_IDS[genre.toLowerCase()] + '?page=' + page;
+    var gPath = '/genres/' + GENRE_IDS[genre.toLowerCase()];
+    url = BASE + (page > 1 ? gPath + '/' + page : gPath);
   } else if (catalogId === 'dramabox_latest' && page === 1 && !genre) {
     url = BASE + '/';
   } else {
-    url = BASE + '/genres?page=' + page;
+    url = BASE + (page > 1 ? '/genres/0/' + page : '/genres');
   }
 
   var res = await http(url, {
@@ -253,23 +254,28 @@ async function getStreams(idOrQuery, mediaType, season, episode, fullQuery) {
     if (!ch && chapters.length) ch = chapters[0];
     if (!ch) return [];
 
+    var subs = extractSubtitles(ch);
     var out = [];
     if (ch.mp4) {
+      var qMp4 = detectQuality(ch.mp4, '720p');
       out.push({
         name: 'DramaBox · Direct MP4',
-        title: 'Episode ' + targetEp + ' (720p MP4)',
+        title: 'Episode ' + targetEp + ' (' + qMp4 + ' MP4)',
         url: ch.mp4,
         type: 'mp4',
-        quality: '720p'
+        quality: qMp4,
+        subtitles: subs
       });
     }
     if (ch.m3u8Url) {
+      var qHls = detectQuality(ch.m3u8Url, '720p');
       out.push({
         name: 'DramaBox · HLS',
-        title: 'Episode ' + targetEp + ' (720p HLS)',
+        title: 'Episode ' + targetEp + ' (' + qHls + ' HLS)',
         url: ch.m3u8Url,
         type: 'hls',
-        quality: '720p'
+        quality: qHls,
+        subtitles: subs
       });
     }
     return out;
@@ -277,6 +283,33 @@ async function getStreams(idOrQuery, mediaType, season, episode, fullQuery) {
     console.log('[DramaBox] error:', String(e && e.message ? e.message : e));
     return [];
   }
+}
+
+function detectQuality(url, fallback) {
+  var u = String(url || '');
+  var m = /[._-](\d{3,4}p)(?:[._/?-]|$)/i.exec(u);
+  if (m) return m[1].toLowerCase();
+  if (/[_-]hd(?:[._/?-]|$)/i.test(u)) return '720p';
+  if (/[_-]sd(?:[._/?-]|$)/i.test(u)) return 'SD';
+  return fallback || '720p';
+}
+
+function extractSubtitles(ch) {
+  var list = (ch && (ch.subList || ch.subtitles || ch.captionList)) || [];
+  if (!Array.isArray(list)) return undefined;
+  var subs = [];
+  for (var i = 0; i < list.length; i++) {
+    var x = list[i];
+    var u = x && (x.url || x.src || x.file);
+    if (!u || typeof u !== 'string' || !/^https?:\/\//i.test(u)) continue;
+    subs.push({
+      url: u,
+      lang: String(x.lang || x.language || x.srclang || 'en'),
+      label: x.label || x.name ? String(x.label || x.name) : undefined,
+      format: /\.vtt(?:\?|$)/i.test(u) ? 'vtt' : /\.ass(?:\?|$)/i.test(u) ? 'ass' : 'srt'
+    });
+  }
+  return subs.length ? subs : undefined;
 }
 
 if (typeof module !== 'undefined' && module.exports) {

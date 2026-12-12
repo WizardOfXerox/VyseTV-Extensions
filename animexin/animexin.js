@@ -4,7 +4,7 @@
 
 var cheerio = require('cheerio');
 
-var BASES = ['https://animexin.dev', 'https://animexin.vip'];
+var BASES = ['https://animexin.dev'];
 var UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
@@ -75,21 +75,31 @@ function extractEpisodeNum(text, slug) {
 
 async function fetchSite(pathAndQuery, baseOverride) {
   var bases = baseOverride ? [baseOverride] : BASES;
+  var lastErr = '';
   for (var i = 0; i < bases.length; i++) {
     var base = bases[i];
     var url = /^https?:\/\//i.test(pathAndQuery) ? pathAndQuery : base + pathAndQuery;
     try {
       var res = await http(url, {
         method: 'GET',
-        headers: { 'User-Agent': UA, Referer: base + '/' },
-        timeout: 12000
+        headers: {
+          'User-Agent': UA,
+          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          'Accept-Language': 'en-US,en;q=0.9',
+          Referer: base + '/'
+        },
+        timeout: 25000
       });
       if (res.status === 200 && res.text) {
         return { base: base, url: url, html: res.text };
       }
-    } catch (_) {}
+      lastErr = 'HTTP ' + res.status + (res.error ? ' (' + res.error + ')' : '');
+    } catch (e) {
+      lastErr = String((e && e.message) || e || 'request failed');
+    }
   }
-  return null;
+  console.log('[AnimeXin] fetchSite failed for ' + pathAndQuery + ': ' + (lastErr || 'empty response'));
+  return { error: lastErr || 'empty response' };
 }
 
 function parseCatalogCards(html, base, forcedType) {
@@ -147,25 +157,23 @@ async function getCatalog(args) {
 
   var path;
   var forcedType = catalogId === 'animexin_movies' || q.type === 'movie' ? 'movie' : undefined;
+  var qp = page > 1 ? 'page=' + page + '&' : '';
   if (search) {
     path = (page > 1 ? '/page/' + page + '/' : '/') + '?s=' + encodeURIComponent(search);
   } else if (genre) {
-    path =
-      '/anime/' +
-      (page > 1 ? 'page/' + page + '/' : '') +
-      '?genre[]=' +
-      encodeURIComponent(genreSlug(genre)) +
-      '&order=update';
+    path = '/anime/?' + qp + 'genre[]=' + encodeURIComponent(genreSlug(genre)) + '&order=update';
   } else if (catalogId === 'animexin_movies' || q.type === 'movie') {
-    path = '/anime/' + (page > 1 ? 'page/' + page + '/' : '') + '?type=movie&order=update';
+    path = '/anime/?' + qp + 'type=movie&order=update';
   } else if (catalogId === 'animexin_latest') {
-    path = '/anime/' + (page > 1 ? 'page/' + page + '/' : '') + '?order=update';
+    path = '/anime/?' + qp + 'order=update';
   } else {
-    path = '/anime/' + (page > 1 ? 'page/' + page + '/' : '') + '?status=ongoing&order=update';
+    path = '/anime/?' + qp + 'status=ongoing&order=update';
   }
 
   var pageRes = await fetchSite(path);
-  if (!pageRes) return { metas: [] };
+  if (!pageRes || pageRes.error) {
+    throw new Error('AnimeXin catalog failed: ' + ((pageRes && pageRes.error) || 'unreachable'));
+  }
 
   var parsed = parseCatalogCards(pageRes.html, pageRes.base, forcedType);
   return {
@@ -212,7 +220,7 @@ async function getMeta(args) {
   if (!seriesPath) return { meta: null };
 
   var pageRes = await fetchSite('/' + seriesPath + '/');
-  if (!pageRes) return { meta: null };
+  if (!pageRes || pageRes.error || !pageRes.html) return { meta: null };
 
   var $ = cheerio.load(pageRes.html);
   var name = (
@@ -587,7 +595,7 @@ async function getStreams(idOrQuery, mediaType, season, episode, fullQuery) {
     if (!epPath) return [];
 
     var epRes = await fetchSite('/' + epPath + '/');
-    if (!epRes) return [];
+    if (!epRes || epRes.error || !epRes.html) return [];
 
     var mirrors = extractMirrors(epRes.html);
     if (!mirrors.length) return [];
