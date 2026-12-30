@@ -159,12 +159,13 @@
     {
       "id": "animexin",
       "name": "AnimeXin",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "filename": "animexin/animexin.js",
       "enabled": true,
       "supportedTypes": [
         "series",
-        "movie"
+        "movie",
+        "anime"
       ],
       "contentLanguage": [
         "en",
@@ -604,12 +605,13 @@
     {
       "id": "donghuastream",
       "name": "DonghuaStream",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "donghuastream/donghuastream.js",
       "enabled": true,
       "supportedTypes": [
         "series",
-        "movie"
+        "movie",
+        "anime"
       ],
       "contentLanguage": [
         "en",
@@ -749,12 +751,13 @@
     {
       "id": "animegg",
       "name": "AnimeGG",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "animegg/animegg.js",
       "enabled": true,
       "supportedTypes": [
         "series",
-        "movie"
+        "movie",
+        "anime"
       ],
       "contentLanguage": [
         "en",
@@ -801,12 +804,13 @@
     {
       "id": "animekhor",
       "name": "AnimeKhor",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "animekhor/animekhor.js",
       "enabled": true,
       "supportedTypes": [
         "series",
-        "movie"
+        "movie",
+        "anime"
       ],
       "contentLanguage": [
         "en",

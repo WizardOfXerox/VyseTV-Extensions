@@ -10,15 +10,16 @@ Packs are split so VyseTV stays fast instead of loading 90+ scrapers in a single
 
 | Pack | Count | Raw Manifest URL |
 |---|---:|---|
-| **Curated Core (SFW + 18+ Video/Core)** | 33 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/manifest.json` |
+| **Everything (SFW + All 18+ Video/Manga/Galleries/Intl)** | 84 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/all.json` |
+| **Curated Core (SFW + 18+ Video/Core)** | 34 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/manifest.json` |
 | **SFW Only** (Anime, Donghua, Dramas, Shorts, Manga) | 13 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/sfw.json` |
-| **18+ Video & Core** (EN/ALL Hentai Anime, Adult Video, Core Doujin) | 20 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw.json` |
+| **18+ Video & Core** (EN/ALL Hentai Anime, Adult Video, Core Doujin) | 21 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw.json` |
 | **18+ Manga, Comics & API** (EN/ALL) | 25 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw_manga.json` |
 | **18+ Photo & Cosplay Galleries** | 6 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw_galleries.json` |
 | **18+ International** (ES, TH, AR, ID, TR, VI) | 19 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw_intl.json` |
 | **English Light Novels** (LNReader format) | 14 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/novels.json` |
 
-Total unique live-verified extensions on disk: **97**.
+Total unique live-verified extensions on disk: **98**.
 
 > **Note:** All 18+ entries are marked `"adult": true`. Enable adult content in VyseTV's **Content visibility** settings to browse them.
 
@@ -37,8 +38,8 @@ These third-party repositories work directly in VyseTV **Settings -> Addons** wi
 ### SFW (`sfw.json`, 13)
 `kissasian`, `xoxocomic`, `animexin`, `dramabox`, `reelshort`, `shorttv`, `kisskh`, `donghuastream`, `mangapill`, `animegg`, `animekhor`, `mgeko`, `atsumaru`
 
-### 18+ Video & Core (`nsfw.json`, 20)
-Existing 13 (`hanime`, `hentaihaven`, `hstream`, `hentaimama`, `pornhub`, `xvideos`, `xnxx`, `rule34video`, `eporner`, `nhentai`, `threehentai`, `hentaifox`, `hentaiera`) + 7 ported from Tadami (`hentaiht`, `hahomoe`, `hentaicity`, `hentaigasm`, `xhamster`, `roughpornme`, `sickr`).
+### 18+ Video & Core (`nsfw.json`, 21)
+Existing 13 (`hanime`, `hentaihaven`, `hstream`, `hentaimama`, `pornhub`, `xvideos`, `xnxx`, `rule34video`, `eporner`, `nhentai`, `threehentai`, `hentaifox`, `hentaiera`) + 7 ported from Tadami (`hentaiht`, `hahomoe`, `hentaicity`, `hentaigasm`, `xhamster`, `roughpornme`, `sickr`, `rouvideo` *(requires VyseTV with `PngHlsProxy` for `roUd` PNG-wrapped HLS)*).
 
 ### 18+ Manga & Comics (`nsfw_manga.json`, 25)
 `allporncomicio`, `apcomics`, `cucumbermanga`, `hentaixdickgirl`, `hentaixyuri`, `manga18fx`, `hentaixcomic`, `hm2d`, `mangaforfreecom`, `mangamaniacs`, `manhwaclubnet`, `manga18x`, `mangacrazy`, `mangaforfree`, `manhwaden`, `mangafree`, `paritehaber`, `octopusmanga`, `asmhentai`, `hentaienvy`, `omegascans`, `e621`, `onlythebesthentai`, `manga18me`, `multporn`

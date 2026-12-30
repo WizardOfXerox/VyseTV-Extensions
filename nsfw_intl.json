@@ -4,13 +4,14 @@
     {
       "id": "minioppai",
       "name": "MiniOppai (ID)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "minioppai/minioppai.js",
       "enabled": true,
       "adult": true,
       "supportedTypes": [
         "series",
-        "movie"
+        "movie",
+        "anime"
       ],
       "contentLanguage": [
         "id",

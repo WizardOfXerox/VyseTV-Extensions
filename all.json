@@ -1,0 +1,4265 @@
+{
+  "name": "VyseTV Extensions (Everything - SFW + 18+)",
+  "scrapers": [
+    {
+      "id": "kissasian",
+      "name": "KissAsian",
+      "version": "1.0.1",
+      "filename": "kissasian/kissasian.js",
+      "enabled": true,
+      "supportedTypes": [
+        "series",
+        "movie"
+      ],
+      "contentLanguage": [
+        "en",
+        "ko",
+        "zh",
+        "ja",
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "kissasian_kdrama",
+          "name": "Korean Drama",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "South Korea",
+                "China",
+                "Japan",
+                "Thailand",
+                "Taiwan",
+                "Hong Kong",
+                "Philippines"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kissasian_cdrama",
+          "name": "Chinese & Asian Drama",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "China",
+                "South Korea",
+                "Japan",
+                "Thailand",
+                "Taiwan",
+                "Hong Kong",
+                "Philippines"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xoxocomic",
+      "name": "XoxoComic",
+      "version": "1.0.1",
+      "filename": "xoxocomic/xoxocomic.js",
+      "enabled": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "xoxocomic_popular",
+          "name": "Popular Comics",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Marvel",
+                "DC Comics",
+                "Dark Horse",
+                "Action",
+                "Adventure",
+                "Anthology",
+                "Comedy",
+                "Crime",
+                "Drama",
+                "Fantasy",
+                "Fighting",
+                "Graphic Novels",
+                "Historical",
+                "Horror",
+                "Leading Ladies",
+                "LGBTQ",
+                "Manga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xoxocomic_hot",
+          "name": "Latest Comics",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Marvel",
+                "DC Comics",
+                "Dark Horse",
+                "Action",
+                "Adventure",
+                "Comedy",
+                "Crime",
+                "Drama",
+                "Fantasy",
+                "Horror",
+                "Manga"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animexin",
+      "name": "AnimeXin",
+      "version": "1.0.3",
+      "filename": "animexin/animexin.js",
+      "enabled": true,
+      "supportedTypes": [
+        "series",
+        "movie",
+        "anime"
+      ],
+      "contentLanguage": [
+        "en",
+        "id",
+        "zh",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "animexin_ongoing",
+          "name": "Ongoing Donghua",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Action",
+                "Adventure",
+                "Chinese Style",
+                "Comedy",
+                "Cultivation",
+                "Demons",
+                "Drama",
+                "Fantasy",
+                "Historical",
+                "Isekai",
+                "Magic",
+                "Martial Arts",
+                "Mystery",
+                "Romance",
+                "School",
+                "Sci-Fi",
+                "Shounen",
+                "Supernatural",
+                "Suspense",
+                "Thriller"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "animexin_latest",
+          "name": "Latest Donghua & Anime",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Action",
+                "Adventure",
+                "Chinese Style",
+                "Comedy",
+                "Cultivation",
+                "Demons",
+                "Drama",
+                "Fantasy",
+                "Historical",
+                "Isekai",
+                "Magic",
+                "Martial Arts",
+                "Mystery",
+                "Romance",
+                "School",
+                "Sci-Fi",
+                "Shounen",
+                "Supernatural",
+                "Suspense",
+                "Thriller"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "animexin_movies",
+          "name": "Donghua Movies",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Action",
+                "Adventure",
+                "Chinese Style",
+                "Comedy",
+                "Cultivation",
+                "Drama",
+                "Fantasy",
+                "Historical",
+                "Martial Arts",
+                "Romance",
+                "Supernatural"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dramabox",
+      "name": "DramaBox",
+      "version": "1.0.0",
+      "filename": "dramabox/dramabox.js",
+      "enabled": true,
+      "supportedTypes": [
+        "shorts",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "dramabox_latest",
+          "name": "New Short Dramas",
+          "type": "shorts",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Revenge",
+                "Werewolves",
+                "CEO",
+                "Contract Marriage",
+                "Secret Identity",
+                "Sudden Wealth",
+                "Love Triangle",
+                "Cinderella",
+                "Underdog Rise",
+                "Avenge",
+                "Paranormal"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dramabox_all",
+          "name": "All Short Dramas",
+          "type": "shorts",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Revenge",
+                "Werewolves",
+                "CEO",
+                "Contract Marriage",
+                "Secret Identity",
+                "Sudden Wealth",
+                "Love Triangle",
+                "Cinderella",
+                "Underdog Rise",
+                "Avenge",
+                "Paranormal"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reelshort",
+      "name": "ReelShort",
+      "version": "1.0.0",
+      "filename": "reelshort/reelshort.js",
+      "enabled": true,
+      "supportedTypes": [
+        "shorts",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "reelshort_trending",
+          "name": "Trending Short Dramas",
+          "type": "shorts",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Romance",
+                "Workplace & Business",
+                "Female Empowerment",
+                "Family Drama",
+                "Action",
+                "Comedy",
+                "Horror & Paranormal",
+                "Mafia",
+                "Military & Spy",
+                "Supernatural Powers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reelshort_all",
+          "name": "All Short Dramas",
+          "type": "shorts",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Romance",
+                "Workplace & Business",
+                "Female Empowerment",
+                "Family Drama",
+                "Action",
+                "Comedy",
+                "Horror & Paranormal",
+                "Mafia",
+                "Military & Spy",
+                "Supernatural Powers"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shorttv",
+      "name": "ShortTV",
+      "version": "1.0.0",
+      "filename": "shorttv/shorttv.js",
+      "enabled": true,
+      "supportedTypes": [
+        "shorts",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "shorttv_trending",
+          "name": "Trending Short Dramas",
+          "type": "shorts",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Mafia Romance",
+                "Elite Families",
+                "Office Politics",
+                "Celebrities",
+                "Domestic Life",
+                "Family",
+                "School Days",
+                "Cultivation Fantasy",
+                "Future Tech",
+                "Apocalyptic Crisis",
+                "Game World",
+                "Esports",
+                "Era of Change",
+                "Mutation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shorttv_all",
+          "name": "All Short Dramas",
+          "type": "shorts",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Mafia Romance",
+                "Elite Families",
+                "Office Politics",
+                "Celebrities",
+                "Domestic Life",
+                "Family",
+                "School Days",
+                "Cultivation Fantasy",
+                "Future Tech",
+                "Apocalyptic Crisis",
+                "Game World",
+                "Esports",
+                "Era of Change",
+                "Mutation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kisskh",
+      "name": "KissKH",
+      "version": "1.0.0",
+      "filename": "kisskh/kisskh.js",
+      "enabled": true,
+      "supportedTypes": [
+        "series",
+        "movie"
+      ],
+      "contentLanguage": [
+        "en",
+        "ko",
+        "zh",
+        "ja",
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "kisskh_series",
+          "name": "Dramas & Series (KissKH)",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "South Korea",
+                "China",
+                "Thailand",
+                "Japan",
+                "Taiwan",
+                "Hong Kong",
+                "Philippines",
+                "Malaysia"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kisskh_movies",
+          "name": "Movies (KissKH)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "South Korea",
+                "China",
+                "Thailand",
+                "Japan",
+                "Taiwan",
+                "Hong Kong"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kisskh_anime",
+          "name": "Anime (KissKH)",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "donghuastream",
+      "name": "DonghuaStream",
+      "version": "1.0.1",
+      "filename": "donghuastream/donghuastream.js",
+      "enabled": true,
+      "supportedTypes": [
+        "series",
+        "movie",
+        "anime"
+      ],
+      "contentLanguage": [
+        "en",
+        "zh"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "donghuastream_latest",
+          "name": "Latest Donghua",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Action",
+                "Adventure",
+                "Cultivation",
+                "Drama",
+                "Fantasy",
+                "Historical",
+                "Martial Arts",
+                "Mystery",
+                "Romance",
+                "Sci-Fi",
+                "Supernatural"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "donghuastream_ongoing",
+          "name": "Ongoing Donghua",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "donghuastream_movies",
+          "name": "Donghua Movies",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mangapill",
+      "name": "MangaPill",
+      "version": "1.0.0",
+      "filename": "mangapill/mangapill.js",
+      "enabled": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "mangapill_popular",
+          "name": "Popular Manga",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Action",
+                "Adventure",
+                "Comedy",
+                "Drama",
+                "Fantasy",
+                "Horror",
+                "Mystery",
+                "Psychological",
+                "Romance",
+                "Sci-Fi",
+                "Seinen",
+                "Shounen",
+                "Slice of Life",
+                "Supernatural"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mangapill_latest",
+          "name": "Latest Chapters",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "mangapill_new",
+          "name": "New Manga",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animegg",
+      "name": "AnimeGG",
+      "version": "1.0.1",
+      "filename": "animegg/animegg.js",
+      "enabled": true,
+      "supportedTypes": [
+        "series",
+        "movie",
+        "anime"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "animegg_releases",
+          "name": "Latest Releases",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "animegg_popular",
+          "name": "Popular Anime",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animekhor",
+      "name": "AnimeKhor",
+      "version": "1.0.1",
+      "filename": "animekhor/animekhor.js",
+      "enabled": true,
+      "supportedTypes": [
+        "series",
+        "movie",
+        "anime"
+      ],
+      "contentLanguage": [
+        "en",
+        "id",
+        "zh"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "animekhor_latest",
+          "name": "Latest Donghua",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Action",
+                "Adventure",
+                "Cultivation",
+                "Drama",
+                "Fantasy",
+                "Historical",
+                "Martial Arts",
+                "Mystery",
+                "Romance",
+                "Sci-Fi",
+                "Supernatural"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "animekhor_ongoing",
+          "name": "Ongoing Donghua",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "animekhor_movies",
+          "name": "Donghua Movies",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mgeko",
+      "name": "Mgeko",
+      "version": "1.0.0",
+      "filename": "mgeko/mgeko.js",
+      "enabled": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "mgeko_latest",
+          "name": "Latest Updates",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "mgeko_popular",
+          "name": "Popular Manga",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atsumaru",
+      "name": "Atsumaru",
+      "version": "1.0.0",
+      "filename": "atsumaru/atsumaru.js",
+      "enabled": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "atsumaru_trending",
+          "name": "Trending Manga",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Action",
+                "Adventure",
+                "Comedy",
+                "Drama",
+                "Fantasy",
+                "Horror",
+                "Isekai",
+                "Mystery",
+                "Psychological",
+                "Romance",
+                "Sci-Fi",
+                "Seinen",
+                "Shounen",
+                "Slice of Life",
+                "Supernatural"
+              ]
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "atsumaru_popular",
+          "name": "Most Viewed",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "atsumaru_latest",
+          "name": "Latest Added",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hanime",
+      "name": "hanime.tv",
+      "version": "1.0.1",
+      "filename": "hanime/hanime.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "series",
+        "movie",
+        "anime"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hanime_popular",
+          "name": "Popular",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Uncensored",
+                "3D",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Boob Job",
+                "Comedy",
+                "Cosplay",
+                "Creampie",
+                "Dark Skin",
+                "Elf",
+                "Fantasy",
+                "Futanari",
+                "Gangbang",
+                "Harem",
+                "Incest",
+                "Loli",
+                "Maid",
+                "MILF",
+                "Monster",
+                "Neko",
+                "NTR",
+                "Nurse",
+                "POV",
+                "School Girl",
+                "Succubus",
+                "Teacher",
+                "Tentacle",
+                "Tsundere",
+                "Vanilla",
+                "Virgin",
+                "Yuri"
+              ]
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "hanime_latest",
+          "name": "Latest Uploads",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "hanime_trending",
+          "name": "Most Viewed",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaihaven",
+      "name": "Hentai Haven",
+      "version": "1.0.1",
+      "filename": "hentaihaven/hentaihaven.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "series",
+        "movie",
+        "anime"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaihaven_latest",
+          "name": "Latest",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Uncensored",
+                "3D",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Creampie",
+                "Dark Skin",
+                "Elf",
+                "Fantasy",
+                "Futanari",
+                "Harem",
+                "Loli",
+                "Maid",
+                "MILF",
+                "Monster",
+                "NTR",
+                "Nurse",
+                "School Girl",
+                "Tentacle",
+                "Uncensored Hentai",
+                "Vanilla",
+                "Yuri"
+              ]
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hstream",
+      "name": "HStream",
+      "version": "1.0.5",
+      "filename": "hstream/hstream.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "series",
+        "movie",
+        "anime"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hstream_popular",
+          "name": "Popular",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "3D",
+                "4K",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Comedy",
+                "Cosplay",
+                "Creampie",
+                "Elf",
+                "Fantasy",
+                "Futanari",
+                "Harem",
+                "Maid",
+                "Milf",
+                "Monster",
+                "Nekomimi",
+                "Ntr",
+                "Nurse",
+                "Pov",
+                "School Girl",
+                "Succubus",
+                "Swim Suit",
+                "Teacher",
+                "Tentacle",
+                "Threesome",
+                "Tsundere",
+                "Uncensored",
+                "Vanilla",
+                "Virgin",
+                "Yuri"
+              ]
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "hstream_latest",
+          "name": "Recently Uploaded",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "3D",
+                "4K",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Comedy",
+                "Cosplay",
+                "Creampie",
+                "Elf",
+                "Fantasy",
+                "Futanari",
+                "Harem",
+                "Maid",
+                "Milf",
+                "Monster",
+                "Nekomimi",
+                "Ntr",
+                "Nurse",
+                "Pov",
+                "School Girl",
+                "Succubus",
+                "Swim Suit",
+                "Teacher",
+                "Tentacle",
+                "Threesome",
+                "Tsundere",
+                "Uncensored",
+                "Vanilla",
+                "Virgin",
+                "Yuri"
+              ]
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaimama",
+      "name": "HentaiMama",
+      "version": "1.0.2",
+      "filename": "hentaimama/hentaimama.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "series",
+        "movie",
+        "anime"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaimama_latest",
+          "name": "Latest",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Most Viewed",
+                "3D",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Creampie",
+                "Fantasy",
+                "Futanari",
+                "Harem",
+                "Maid",
+                "MILF",
+                "Monster",
+                "NTR",
+                "School Girl",
+                "Uncensored",
+                "Vanilla",
+                "Yuri"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hentaimama_uncensored",
+          "name": "Uncensored",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Most Viewed",
+                "3D",
+                "Ahegao",
+                "Anal",
+                "Big Boobs",
+                "Blow Job",
+                "Creampie",
+                "Fantasy",
+                "Futanari",
+                "Harem",
+                "Maid",
+                "MILF",
+                "Monster",
+                "NTR",
+                "School Girl",
+                "Vanilla",
+                "Yuri"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pornhub",
+      "name": "Pornhub",
+      "version": "1.0.0",
+      "filename": "pornhub/pornhub.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en",
+        "all"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "pornhub_popular",
+          "name": "Most Viewed",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Amateur",
+                "Anal",
+                "Asian",
+                "Big Tits",
+                "Blowjob",
+                "Cosplay",
+                "Creampie",
+                "Hentai",
+                "Japanese",
+                "Latina",
+                "Lesbian",
+                "MILF",
+                "POV",
+                "Public",
+                "Teen",
+                "Threesome"
+              ]
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "pornhub_latest",
+          "name": "Most Recent",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xvideos",
+      "name": "XVideos",
+      "version": "1.0.0",
+      "filename": "xvideos/xvideos.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en",
+        "all"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "xvideos_best",
+          "name": "Best Videos",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Amateur",
+                "Anal",
+                "Asian",
+                "Big Tits",
+                "Blowjob",
+                "Cosplay",
+                "Creampie",
+                "Hentai",
+                "Japanese",
+                "Latina",
+                "Lesbian",
+                "MILF",
+                "POV",
+                "Teen",
+                "Threesome"
+              ]
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "xvideos_new",
+          "name": "New Videos",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nhentai",
+      "name": "nHentai",
+      "version": "1.0.1",
+      "filename": "nhentai/nhentai.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "nhentai_english",
+          "name": "English Doujin",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "English",
+                "Japanese",
+                "Chinese",
+                "Full Color",
+                "Uncensored",
+                "Big Breasts",
+                "MILF",
+                "Sole Female",
+                "Harem",
+                "Ahegao",
+                "Netorare",
+                "3D",
+                "Schoolgirl Uniform",
+                "Femdom",
+                "Yuri"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nhentai_popular",
+          "name": "All Latest",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "English",
+                "Japanese",
+                "Chinese",
+                "Full Color",
+                "Uncensored",
+                "Big Breasts",
+                "MILF",
+                "Sole Female",
+                "Harem",
+                "Ahegao",
+                "Netorare",
+                "3D",
+                "Schoolgirl Uniform",
+                "Femdom",
+                "Yuri"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "threehentai",
+      "name": "3Hentai",
+      "version": "1.0.0",
+      "filename": "threehentai/threehentai.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "threehentai_english",
+          "name": "English Popular",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "English",
+                "Japanese",
+                "Chinese",
+                "Full Color",
+                "Uncensored",
+                "Big Breasts",
+                "MILF",
+                "Sole Female",
+                "Harem",
+                "Ahegao",
+                "Netorare",
+                "Schoolgirl Uniform",
+                "Femdom",
+                "Yuri"
+              ]
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "threehentai_all",
+          "name": "All Popular",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaifox",
+      "name": "HentaiFox",
+      "version": "1.0.0",
+      "filename": "hentaifox/hentaifox.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaifox_english",
+          "name": "English Galleries",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "English",
+                "Japanese",
+                "Chinese",
+                "Big Breasts",
+                "MILF",
+                "Sole Female",
+                "Full Color",
+                "Uncensored",
+                "Harem",
+                "Ahegao",
+                "Netorare",
+                "Yuri"
+              ]
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "hentaifox_latest",
+          "name": "All Latest",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaiera",
+      "name": "HentaiEra",
+      "version": "1.0.0",
+      "filename": "hentaiera/hentaiera.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaiera_english",
+          "name": "English Galleries",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "English",
+                "Japanese",
+                "Chinese",
+                "Big Breasts",
+                "MILF",
+                "Sole Female",
+                "Full Color",
+                "Uncensored",
+                "Harem",
+                "Ahegao",
+                "Netorare",
+                "Yuri"
+              ]
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "hentaiera_latest",
+          "name": "All Latest",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rule34video",
+      "name": "Rule34Video",
+      "version": "1.0.0",
+      "filename": "rule34video/rule34video.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "rule34video_latest",
+          "name": "Latest Videos",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "rule34video_top",
+          "name": "Top Rated",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xnxx",
+      "name": "XNXX",
+      "version": "1.0.0",
+      "filename": "xnxx/xnxx.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "xnxx_best",
+          "name": "Best Videos",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "xnxx_hits",
+          "name": "Top Hits",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eporner",
+      "name": "EPorner",
+      "version": "1.0.0",
+      "filename": "eporner/eporner.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "eporner_latest",
+          "name": "Latest Videos",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "eporner_top",
+          "name": "Top Rated",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaiht",
+      "name": "Hentai.ht",
+      "version": "1.0.1",
+      "filename": "hentaiht/hentaiht.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "series",
+        "movie",
+        "anime"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaiht_popular",
+          "name": "Popular (Hentai.ht)",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "hentaiht_latest",
+          "name": "Latest (Hentai.ht)",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hahomoe",
+      "name": "haho.moe",
+      "version": "1.0.1",
+      "filename": "hahomoe/hahomoe.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "series",
+        "movie",
+        "anime"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hahomoe_popular",
+          "name": "Popular (haho.moe)",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "hahomoe_latest",
+          "name": "Latest (haho.moe)",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaicity",
+      "name": "HentaiCity",
+      "version": "1.0.1",
+      "filename": "hentaicity/hentaicity.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series",
+        "anime"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaicity_popular",
+          "name": "Popular (HentaiCity)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "hentaicity_latest",
+          "name": "Latest (HentaiCity)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaigasm",
+      "name": "Hentaigasm",
+      "version": "1.0.1",
+      "filename": "hentaigasm/hentaigasm.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series",
+        "anime"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaigasm_popular",
+          "name": "Popular (Hentaigasm)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "hentaigasm_latest",
+          "name": "Latest (Hentaigasm)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xhamster",
+      "name": "xHamster",
+      "version": "1.0.0",
+      "filename": "xhamster/xhamster.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en",
+        "all"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "xhamster_popular",
+          "name": "Popular (xHamster)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "xhamster_latest",
+          "name": "Latest (xHamster)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roughpornme",
+      "name": "RoughPorn",
+      "version": "1.0.0",
+      "filename": "roughpornme/roughpornme.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "roughpornme_popular",
+          "name": "Popular (RoughPorn)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "roughpornme_latest",
+          "name": "Latest (RoughPorn)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sickr",
+      "name": "SickR",
+      "version": "1.0.0",
+      "filename": "sickr/sickr.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "sickr_popular",
+          "name": "Popular (SickR)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "sickr_latest",
+          "name": "Latest (SickR)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rouvideo",
+      "name": "RouVideo",
+      "version": "1.0.0",
+      "filename": "rouvideo/rouvideo.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "zh",
+        "en",
+        "all"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "rouvideo_popular",
+          "name": "Popular (RouVideo)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "rouvideo_latest",
+          "name": "Latest (RouVideo)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "allporncomicio",
+      "name": "AllPornComic.io",
+      "version": "1.0.0",
+      "filename": "allporncomicio/allporncomicio.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "allporncomicio_latest",
+          "name": "Latest (AllPornComic.io)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apcomics",
+      "name": "AP Comics",
+      "version": "1.0.0",
+      "filename": "apcomics/apcomics.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "apcomics_latest",
+          "name": "Latest (AP Comics)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cucumbermanga",
+      "name": "Cucumber Manga",
+      "version": "1.0.0",
+      "filename": "cucumbermanga/cucumbermanga.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "cucumbermanga_latest",
+          "name": "Latest (Cucumber Manga)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaixdickgirl",
+      "name": "HentaiXDickgirl",
+      "version": "1.0.0",
+      "filename": "hentaixdickgirl/hentaixdickgirl.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaixdickgirl_latest",
+          "name": "Latest (HentaiXDickgirl)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaixyuri",
+      "name": "HentaiXYuri",
+      "version": "1.0.0",
+      "filename": "hentaixyuri/hentaixyuri.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaixyuri_latest",
+          "name": "Latest (HentaiXYuri)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manga18fx",
+      "name": "Manga18fx",
+      "version": "1.0.0",
+      "filename": "manga18fx/manga18fx.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "manga18fx_latest",
+          "name": "Latest (Manga18fx)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaixcomic",
+      "name": "HentaiXComic",
+      "version": "1.0.0",
+      "filename": "hentaixcomic/hentaixcomic.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaixcomic_latest",
+          "name": "Latest (HentaiXComic)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hm2d",
+      "name": "HM2D",
+      "version": "1.0.0",
+      "filename": "hm2d/hm2d.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hm2d_latest",
+          "name": "Latest (HM2D)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mangaforfreecom",
+      "name": "Mangaforfree.com",
+      "version": "1.0.0",
+      "filename": "mangaforfreecom/mangaforfreecom.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "mangaforfreecom_latest",
+          "name": "Latest (Mangaforfree.com)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mangamaniacs",
+      "name": "MangaManiacs",
+      "version": "1.0.0",
+      "filename": "mangamaniacs/mangamaniacs.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "mangamaniacs_latest",
+          "name": "Latest (MangaManiacs)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manhwaclubnet",
+      "name": "ManhwaClub.net",
+      "version": "1.0.0",
+      "filename": "manhwaclubnet/manhwaclubnet.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "manhwaclubnet_latest",
+          "name": "Latest (ManhwaClub.net)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manga18x",
+      "name": "Manga 18x",
+      "version": "1.0.0",
+      "filename": "manga18x/manga18x.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "manga18x_latest",
+          "name": "Latest (Manga 18x)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mangacrazy",
+      "name": "MangaCrazy",
+      "version": "1.0.0",
+      "filename": "mangacrazy/mangacrazy.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "mangacrazy_latest",
+          "name": "Latest (MangaCrazy)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mangaforfree",
+      "name": "MangaForFree.net",
+      "version": "1.0.0",
+      "filename": "mangaforfree/mangaforfree.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "mangaforfree_latest",
+          "name": "Latest (MangaForFree.net)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manhwaden",
+      "name": "ManhwaDen",
+      "version": "1.0.0",
+      "filename": "manhwaden/manhwaden.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "manhwaden_latest",
+          "name": "Latest (ManhwaDen)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mangafree",
+      "name": "Mangafree",
+      "version": "1.0.0",
+      "filename": "mangafree/mangafree.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "mangafree_latest",
+          "name": "Latest (Mangafree)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paritehaber",
+      "name": "Paritehaber",
+      "version": "1.0.0",
+      "filename": "paritehaber/paritehaber.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "paritehaber_latest",
+          "name": "Latest (Paritehaber)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "octopusmanga",
+      "name": "OctopusManga",
+      "version": "1.0.0",
+      "filename": "octopusmanga/octopusmanga.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "octopusmanga_latest",
+          "name": "Latest (OctopusManga)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asmhentai",
+      "name": "AsmHentai",
+      "version": "1.0.0",
+      "filename": "asmhentai/asmhentai.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "asmhentai_latest",
+          "name": "Latest (AsmHentai)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaienvy",
+      "name": "HentaiEnvy",
+      "version": "1.0.0",
+      "filename": "hentaienvy/hentaienvy.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaienvy_latest",
+          "name": "Latest (HentaiEnvy)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "omegascans",
+      "name": "Omega Scans",
+      "version": "1.0.0",
+      "filename": "omegascans/omegascans.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "omegascans_latest",
+          "name": "Latest (Omega Scans)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e621",
+      "name": "e621",
+      "version": "1.0.0",
+      "filename": "e621/e621.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en",
+        "all"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "e621_latest",
+          "name": "Latest (e621)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "onlythebesthentai",
+      "name": "Only The Best Hentai",
+      "version": "1.0.0",
+      "filename": "onlythebesthentai/onlythebesthentai.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "onlythebesthentai_latest",
+          "name": "Latest (Only The Best Hentai)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manga18me",
+      "name": "Manga18Me",
+      "version": "1.0.0",
+      "filename": "manga18me/manga18me.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "manga18me_latest",
+          "name": "Latest (Manga18Me)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multporn",
+      "name": "Multporn",
+      "version": "1.0.0",
+      "filename": "multporn/multporn.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "multporn_latest",
+          "name": "Latest (Multporn)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fourkhd",
+      "name": "4KHD",
+      "version": "1.0.0",
+      "filename": "fourkhd/fourkhd.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "all",
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "fourkhd_latest",
+          "name": "Latest (4KHD)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buondua",
+      "name": "Buon Dua",
+      "version": "1.0.0",
+      "filename": "buondua/buondua.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "all",
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "buondua_latest",
+          "name": "Latest (Buon Dua)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiutaku",
+      "name": "Xiutaku",
+      "version": "1.0.0",
+      "filename": "xiutaku/xiutaku.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "all",
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "xiutaku_latest",
+          "name": "Latest (Xiutaku)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jjcos",
+      "name": "JJCOS",
+      "version": "1.0.0",
+      "filename": "jjcos/jjcos.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "all",
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "jjcos_latest",
+          "name": "Latest (JJCOS)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ososedki",
+      "name": "OSOSEDKI",
+      "version": "1.0.0",
+      "filename": "ososedki/ososedki.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "all",
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "ososedki_latest",
+          "name": "Latest (OSOSEDKI)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everiaclub",
+      "name": "Everia.club",
+      "version": "1.0.0",
+      "filename": "everiaclub/everiaclub.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "all",
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "everiaclub_latest",
+          "name": "Latest (Everia.club)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minioppai",
+      "name": "MiniOppai (ID)",
+      "version": "1.0.1",
+      "filename": "minioppai/minioppai.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "series",
+        "movie",
+        "anime"
+      ],
+      "contentLanguage": [
+        "id",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "minioppai_popular",
+          "name": "Popular (MiniOppai (ID))",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "minioppai_latest",
+          "name": "Latest (MiniOppai (ID))",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bymichiscan",
+      "name": "Bymichi Scan (ES)",
+      "version": "1.0.0",
+      "filename": "bymichiscan/bymichiscan.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "es"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "bymichiscan_latest",
+          "name": "Latest (Bymichi Scan (ES))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doujinza",
+      "name": "DoujinZa (TH)",
+      "version": "1.0.0",
+      "filename": "doujinza/doujinza.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "doujinza_latest",
+          "name": "Latest (DoujinZa (TH))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arbxcomix",
+      "name": "ArbxComix (AR)",
+      "version": "1.0.0",
+      "filename": "arbxcomix/arbxcomix.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "ar"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "arbxcomix_latest",
+          "name": "Latest (ArbxComix (AR))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apollcomics",
+      "name": "ApollComics (ES)",
+      "version": "1.0.0",
+      "filename": "apollcomics/apollcomics.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "es"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "apollcomics_latest",
+          "name": "Latest (ApollComics (ES))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empirewebtoon",
+      "name": "Empire Webtoon (AR)",
+      "version": "1.0.0",
+      "filename": "empirewebtoon/empirewebtoon.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "ar"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "empirewebtoon_latest",
+          "name": "Latest (Empire Webtoon (AR))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doujinmoon",
+      "name": "Doujin Moon (TH)",
+      "version": "1.0.0",
+      "filename": "doujinmoon/doujinmoon.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "doujinmoon_latest",
+          "name": "Latest (Doujin Moon (TH))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asialotus",
+      "name": "Asia Lotus (ES)",
+      "version": "1.0.0",
+      "filename": "asialotus/asialotus.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "es"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "asialotus_latest",
+          "name": "Latest (Asia Lotus (ES))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goddoujin",
+      "name": "God-Doujin (TH)",
+      "version": "1.0.0",
+      "filename": "goddoujin/goddoujin.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "goddoujin_latest",
+          "name": "Latest (God-Doujin (TH))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat300",
+      "name": "Cat300 (TH)",
+      "version": "1.0.0",
+      "filename": "cat300/cat300.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "cat300_latest",
+          "name": "Latest (Cat300 (TH))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "komikindo",
+      "name": "Komikindo (ID)",
+      "version": "1.0.0",
+      "filename": "komikindo/komikindo.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "id"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "komikindo_latest",
+          "name": "Latest (Komikindo (ID))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecchidoujin",
+      "name": "Ecchi-Doujin (TH)",
+      "version": "1.0.0",
+      "filename": "ecchidoujin/ecchidoujin.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "ecchidoujin_latest",
+          "name": "Latest (Ecchi-Doujin (TH))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kanzenin",
+      "name": "Kanzenin (ID)",
+      "version": "1.0.0",
+      "filename": "kanzenin/kanzenin.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "id"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "kanzenin_latest",
+          "name": "Latest (Kanzenin (ID))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "komiktap",
+      "name": "Komiktap (ID)",
+      "version": "1.0.0",
+      "filename": "komiktap/komiktap.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "id"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "komiktap_latest",
+          "name": "Latest (Komiktap (ID))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lianscans",
+      "name": "LianScans (ID)",
+      "version": "1.0.0",
+      "filename": "lianscans/lianscans.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "id"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "lianscans_latest",
+          "name": "Latest (LianScans (ID))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mihentai",
+      "name": "Mihentai (ID)",
+      "version": "1.0.0",
+      "filename": "mihentai/mihentai.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "id"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "mihentai_latest",
+          "name": "Latest (Mihentai (ID))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ntrmanga",
+      "name": "NTR-Manga (TH)",
+      "version": "1.0.0",
+      "filename": "ntrmanga/ntrmanga.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "ntrmanga_latest",
+          "name": "Latest (NTR-Manga (TH))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laviniafansub",
+      "name": "Lavinia Fansub (TR)",
+      "version": "1.0.0",
+      "filename": "laviniafansub/laviniafansub.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "tr"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "laviniafansub_latest",
+          "name": "Latest (Lavinia Fansub (TR))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "truyentranhdammy",
+      "name": "Truyen tranh dam my (VI)",
+      "version": "1.0.0",
+      "filename": "truyentranhdammy/truyentranhdammy.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "vi"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "truyentranhdammy_latest",
+          "name": "Latest (Truyen tranh dam my (VI))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

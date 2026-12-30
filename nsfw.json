@@ -4,13 +4,14 @@
     {
       "id": "hanime",
       "name": "hanime.tv",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "hanime/hanime.js",
       "enabled": true,
       "adult": true,
       "supportedTypes": [
         "series",
-        "movie"
+        "movie",
+        "anime"
       ],
       "contentLanguage": [
         "en",
@@ -111,13 +112,14 @@
     {
       "id": "hentaihaven",
       "name": "Hentai Haven",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "hentaihaven/hentaihaven.js",
       "enabled": true,
       "adult": true,
       "supportedTypes": [
         "series",
-        "movie"
+        "movie",
+        "anime"
       ],
       "contentLanguage": [
         "en",
@@ -178,13 +180,14 @@
     {
       "id": "hstream",
       "name": "HStream",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "filename": "hstream/hstream.js",
       "enabled": true,
       "adult": true,
       "supportedTypes": [
         "series",
-        "movie"
+        "movie",
+        "anime"
       ],
       "contentLanguage": [
         "en",
@@ -305,13 +308,14 @@
     {
       "id": "hentaimama",
       "name": "HentaiMama",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "filename": "hentaimama/hentaimama.js",
       "enabled": true,
       "adult": true,
       "supportedTypes": [
         "series",
-        "movie"
+        "movie",
+        "anime"
       ],
       "contentLanguage": [
         "en",
@@ -1000,13 +1004,14 @@
     {
       "id": "hentaiht",
       "name": "Hentai.ht",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "hentaiht/hentaiht.js",
       "enabled": true,
       "adult": true,
       "supportedTypes": [
         "series",
-        "movie"
+        "movie",
+        "anime"
       ],
       "contentLanguage": [
         "en",
@@ -1053,13 +1058,14 @@
     {
       "id": "hahomoe",
       "name": "haho.moe",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "hahomoe/hahomoe.js",
       "enabled": true,
       "adult": true,
       "supportedTypes": [
         "series",
-        "movie"
+        "movie",
+        "anime"
       ],
       "contentLanguage": [
         "en",
@@ -1106,13 +1112,14 @@
     {
       "id": "hentaicity",
       "name": "HentaiCity",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "hentaicity/hentaicity.js",
       "enabled": true,
       "adult": true,
       "supportedTypes": [
         "movie",
-        "series"
+        "series",
+        "anime"
       ],
       "contentLanguage": [
         "en"
@@ -1158,13 +1165,14 @@
     {
       "id": "hentaigasm",
       "name": "Hentaigasm",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "hentaigasm/hentaigasm.js",
       "enabled": true,
       "adult": true,
       "supportedTypes": [
         "movie",
-        "series"
+        "series",
+        "anime"
       ],
       "contentLanguage": [
         "en"
@@ -1350,6 +1358,60 @@
         {
           "id": "sickr_latest",
           "name": "Latest (SickR)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rouvideo",
+      "name": "RouVideo",
+      "version": "1.0.0",
+      "filename": "rouvideo/rouvideo.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "zh",
+        "en",
+        "all"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "rouvideo_popular",
+          "name": "Popular (RouVideo)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "rouvideo_latest",
+          "name": "Latest (RouVideo)",
           "type": "movie",
           "extra": [
             {
