@@ -4,7 +4,7 @@
     {
       "id": "minioppai",
       "name": "MiniOppai (ID)",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "filename": "minioppai/minioppai.js",
       "enabled": true,
       "adult": true,
@@ -25,7 +25,7 @@
       "catalogs": [
         {
           "id": "minioppai_popular",
-          "name": "Popular (MiniOppai (ID))",
+          "name": "Popular (MiniOppai (ID)) (Hentai)",
           "type": "series",
           "extra": [
             {
@@ -40,7 +40,7 @@
         },
         {
           "id": "minioppai_latest",
-          "name": "Latest (MiniOppai (ID))",
+          "name": "Latest (MiniOppai (ID)) (Hentai)",
           "type": "series",
           "extra": [
             {

@@ -1190,7 +1190,7 @@
     {
       "id": "hstream",
       "name": "HStream",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "filename": "hstream/hstream.js",
       "enabled": true,
       "adult": true,
@@ -1211,7 +1211,7 @@
       "catalogs": [
         {
           "id": "hstream_popular",
-          "name": "Popular",
+          "name": "Popular (Hentai)",
           "type": "series",
           "extra": [
             {
@@ -1263,7 +1263,7 @@
         },
         {
           "id": "hstream_latest",
-          "name": "Recently Uploaded",
+          "name": "Recently Uploaded (Hentai)",
           "type": "series",
           "extra": [
             {
@@ -2068,7 +2068,7 @@
     {
       "id": "hahomoe",
       "name": "haho.moe",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "filename": "hahomoe/hahomoe.js",
       "enabled": true,
       "adult": true,
@@ -2089,7 +2089,7 @@
       "catalogs": [
         {
           "id": "hahomoe_popular",
-          "name": "Popular (haho.moe)",
+          "name": "Popular (haho.moe) (Hentai)",
           "type": "series",
           "extra": [
             {
@@ -2104,7 +2104,7 @@
         },
         {
           "id": "hahomoe_latest",
-          "name": "Latest (haho.moe)",
+          "name": "Latest (haho.moe) (Hentai)",
           "type": "series",
           "extra": [
             {
@@ -3562,7 +3562,7 @@
     {
       "id": "minioppai",
       "name": "MiniOppai (ID)",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "filename": "minioppai/minioppai.js",
       "enabled": true,
       "adult": true,
@@ -3583,7 +3583,7 @@
       "catalogs": [
         {
           "id": "minioppai_popular",
-          "name": "Popular (MiniOppai (ID))",
+          "name": "Popular (MiniOppai (ID)) (Hentai)",
           "type": "series",
           "extra": [
             {
@@ -3598,7 +3598,7 @@
         },
         {
           "id": "minioppai_latest",
-          "name": "Latest (MiniOppai (ID))",
+          "name": "Latest (MiniOppai (ID)) (Hentai)",
           "type": "series",
           "extra": [
             {
