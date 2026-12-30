@@ -1,0 +1,65 @@
+{
+  "name": "Atsumaru Extension",
+  "scrapers": [
+    {
+      "id": "atsumaru",
+      "name": "Atsumaru",
+      "version": "1.0.0",
+      "filename": "atsumaru.js",
+      "enabled": true,
+      "supportedTypes": ["manga"],
+      "contentLanguage": ["en"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "atsumaru_trending",
+          "name": "Trending Manga",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Action",
+                "Adventure",
+                "Comedy",
+                "Drama",
+                "Fantasy",
+                "Horror",
+                "Isekai",
+                "Mystery",
+                "Psychological",
+                "Romance",
+                "Sci-Fi",
+                "Seinen",
+                "Shounen",
+                "Slice of Life",
+                "Supernatural"
+              ]
+            },
+            { "name": "skip", "isRequired": false }
+          ]
+        },
+        {
+          "id": "atsumaru_popular",
+          "name": "Most Viewed",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        },
+        {
+          "id": "atsumaru_latest",
+          "name": "Latest Added",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}
