@@ -1,0 +1,227 @@
+{
+  "name": "VyseTV Extensions (18+ Photo & Cosplay Galleries)",
+  "scrapers": [
+    {
+      "id": "fourkhd",
+      "name": "4KHD",
+      "version": "1.0.0",
+      "filename": "fourkhd/fourkhd.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "all",
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "fourkhd_latest",
+          "name": "Latest (4KHD)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buondua",
+      "name": "Buon Dua",
+      "version": "1.0.0",
+      "filename": "buondua/buondua.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "all",
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "buondua_latest",
+          "name": "Latest (Buon Dua)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiutaku",
+      "name": "Xiutaku",
+      "version": "1.0.0",
+      "filename": "xiutaku/xiutaku.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "all",
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "xiutaku_latest",
+          "name": "Latest (Xiutaku)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jjcos",
+      "name": "JJCOS",
+      "version": "1.0.0",
+      "filename": "jjcos/jjcos.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "all",
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "jjcos_latest",
+          "name": "Latest (JJCOS)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ososedki",
+      "name": "OSOSEDKI",
+      "version": "1.0.0",
+      "filename": "ososedki/ososedki.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "all",
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "ososedki_latest",
+          "name": "Latest (OSOSEDKI)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everiaclub",
+      "name": "Everia.club",
+      "version": "1.0.0",
+      "filename": "everiaclub/everiaclub.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "all",
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "everiaclub_latest",
+          "name": "Latest (Everia.club)",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

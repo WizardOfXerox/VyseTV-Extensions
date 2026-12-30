@@ -1,0 +1,706 @@
+{
+  "name": "VyseTV Extensions (18+ International)",
+  "scrapers": [
+    {
+      "id": "minioppai",
+      "name": "MiniOppai (ID)",
+      "version": "1.0.0",
+      "filename": "minioppai/minioppai.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "series",
+        "movie"
+      ],
+      "contentLanguage": [
+        "id",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "minioppai_popular",
+          "name": "Popular (MiniOppai (ID))",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "minioppai_latest",
+          "name": "Latest (MiniOppai (ID))",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bymichiscan",
+      "name": "Bymichi Scan (ES)",
+      "version": "1.0.0",
+      "filename": "bymichiscan/bymichiscan.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "es"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "bymichiscan_latest",
+          "name": "Latest (Bymichi Scan (ES))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doujinza",
+      "name": "DoujinZa (TH)",
+      "version": "1.0.0",
+      "filename": "doujinza/doujinza.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "doujinza_latest",
+          "name": "Latest (DoujinZa (TH))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arbxcomix",
+      "name": "ArbxComix (AR)",
+      "version": "1.0.0",
+      "filename": "arbxcomix/arbxcomix.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "ar"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "arbxcomix_latest",
+          "name": "Latest (ArbxComix (AR))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apollcomics",
+      "name": "ApollComics (ES)",
+      "version": "1.0.0",
+      "filename": "apollcomics/apollcomics.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "es"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "apollcomics_latest",
+          "name": "Latest (ApollComics (ES))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empirewebtoon",
+      "name": "Empire Webtoon (AR)",
+      "version": "1.0.0",
+      "filename": "empirewebtoon/empirewebtoon.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "ar"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "empirewebtoon_latest",
+          "name": "Latest (Empire Webtoon (AR))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doujinmoon",
+      "name": "Doujin Moon (TH)",
+      "version": "1.0.0",
+      "filename": "doujinmoon/doujinmoon.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "doujinmoon_latest",
+          "name": "Latest (Doujin Moon (TH))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asialotus",
+      "name": "Asia Lotus (ES)",
+      "version": "1.0.0",
+      "filename": "asialotus/asialotus.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "es"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "asialotus_latest",
+          "name": "Latest (Asia Lotus (ES))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goddoujin",
+      "name": "God-Doujin (TH)",
+      "version": "1.0.0",
+      "filename": "goddoujin/goddoujin.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "goddoujin_latest",
+          "name": "Latest (God-Doujin (TH))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat300",
+      "name": "Cat300 (TH)",
+      "version": "1.0.0",
+      "filename": "cat300/cat300.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "cat300_latest",
+          "name": "Latest (Cat300 (TH))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "komikindo",
+      "name": "Komikindo (ID)",
+      "version": "1.0.0",
+      "filename": "komikindo/komikindo.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "id"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "komikindo_latest",
+          "name": "Latest (Komikindo (ID))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecchidoujin",
+      "name": "Ecchi-Doujin (TH)",
+      "version": "1.0.0",
+      "filename": "ecchidoujin/ecchidoujin.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "ecchidoujin_latest",
+          "name": "Latest (Ecchi-Doujin (TH))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kanzenin",
+      "name": "Kanzenin (ID)",
+      "version": "1.0.0",
+      "filename": "kanzenin/kanzenin.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "id"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "kanzenin_latest",
+          "name": "Latest (Kanzenin (ID))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "komiktap",
+      "name": "Komiktap (ID)",
+      "version": "1.0.0",
+      "filename": "komiktap/komiktap.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "id"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "komiktap_latest",
+          "name": "Latest (Komiktap (ID))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lianscans",
+      "name": "LianScans (ID)",
+      "version": "1.0.0",
+      "filename": "lianscans/lianscans.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "id"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "lianscans_latest",
+          "name": "Latest (LianScans (ID))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mihentai",
+      "name": "Mihentai (ID)",
+      "version": "1.0.0",
+      "filename": "mihentai/mihentai.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "id"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "mihentai_latest",
+          "name": "Latest (Mihentai (ID))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ntrmanga",
+      "name": "NTR-Manga (TH)",
+      "version": "1.0.0",
+      "filename": "ntrmanga/ntrmanga.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "th"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "ntrmanga_latest",
+          "name": "Latest (NTR-Manga (TH))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laviniafansub",
+      "name": "Lavinia Fansub (TR)",
+      "version": "1.0.0",
+      "filename": "laviniafansub/laviniafansub.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "tr"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "laviniafansub_latest",
+          "name": "Latest (Lavinia Fansub (TR))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "truyentranhdammy",
+      "name": "Truyen tranh dam my (VI)",
+      "version": "1.0.0",
+      "filename": "truyentranhdammy/truyentranhdammy.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "manga"
+      ],
+      "contentLanguage": [
+        "vi"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "truyentranhdammy_latest",
+          "name": "Latest (Truyen tranh dam my (VI))",
+          "type": "manga",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

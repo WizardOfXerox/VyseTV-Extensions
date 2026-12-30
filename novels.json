@@ -48,6 +48,126 @@
       "lang": "English",
       "site": "https://pawread.com",
       "url": "pawread/pawread.js"
+    },
+    {
+      "id": "mtlnovel",
+      "name": "MTL Novel",
+      "version": "1.0.0",
+      "types": [
+        "novel"
+      ],
+      "novel": true,
+      "lang": "English",
+      "site": "https://mtlnovel.me",
+      "url": "mtlnovel/mtlnovel.js"
+    },
+    {
+      "id": "ddlcom",
+      "name": "Divine Dao Library",
+      "version": "2.0.0",
+      "types": [
+        "novel"
+      ],
+      "novel": true,
+      "lang": "English",
+      "site": "https://www.divinedaolibrary.com",
+      "url": "ddlcom/ddlcom.js"
+    },
+    {
+      "id": "mvlempyrcom",
+      "name": "MVLEMPYR",
+      "version": "1.0.12",
+      "types": [
+        "novel"
+      ],
+      "novel": true,
+      "lang": "English",
+      "site": "https://www.mvlempyr.io",
+      "url": "mvlempyrcom/mvlempyrcom.js"
+    },
+    {
+      "id": "novelarrow",
+      "name": "Novel Arrow",
+      "version": "2.0.0",
+      "types": [
+        "novel"
+      ],
+      "novel": true,
+      "lang": "English",
+      "site": "https://novelping.com",
+      "url": "novelarrow/novelarrow.js"
+    },
+    {
+      "id": "novelhi",
+      "name": "NovelHi",
+      "version": "1.1.1",
+      "types": [
+        "novel"
+      ],
+      "novel": true,
+      "lang": "English",
+      "site": "https://novelhi.com",
+      "url": "novelhi/novelhi.js"
+    },
+    {
+      "id": "lnheaven",
+      "name": "LightNovelHeaven",
+      "version": "2.2.0",
+      "types": [
+        "novel"
+      ],
+      "novel": true,
+      "lang": "English",
+      "site": "https://lightnovelheaven.com",
+      "url": "lnheaven/lnheaven.js"
+    },
+    {
+      "id": "fannovel",
+      "name": "FanNovel",
+      "version": "1.0.5",
+      "types": [
+        "novel"
+      ],
+      "novel": true,
+      "lang": "English",
+      "site": "https://www.fanmtl.com",
+      "url": "fannovel/fannovel.js"
+    },
+    {
+      "id": "wuxiap",
+      "name": "Wuxiabox",
+      "version": "1.0.3",
+      "types": [
+        "novel"
+      ],
+      "novel": true,
+      "lang": "English",
+      "site": "https://www.wuxiabox.com",
+      "url": "wuxiap/wuxiap.js"
+    },
+    {
+      "id": "anfnet",
+      "name": "AllNovelFull",
+      "version": "2.2.2",
+      "types": [
+        "novel"
+      ],
+      "novel": true,
+      "lang": "English",
+      "site": "https://novgo.net",
+      "url": "anfnet/anfnet.js"
+    },
+    {
+      "id": "readnovelfull",
+      "name": "ReadNovelFull",
+      "version": "2.2.1",
+      "types": [
+        "novel"
+      ],
+      "novel": true,
+      "lang": "English",
+      "site": "https://readnovelfull.com",
+      "url": "readnovelfull/readnovelfull.js"
     }
   ]
 }

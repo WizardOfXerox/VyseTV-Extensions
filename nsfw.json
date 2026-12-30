@@ -1,5 +1,5 @@
 {
-  "name": "VyseTV Extensions (18+)",
+  "name": "VyseTV Extensions (18+ Video & Core)",
   "scrapers": [
     {
       "id": "hanime",
@@ -983,6 +983,373 @@
         {
           "id": "eporner_top",
           "name": "Top Rated",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaiht",
+      "name": "Hentai.ht",
+      "version": "1.0.0",
+      "filename": "hentaiht/hentaiht.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "series",
+        "movie"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaiht_popular",
+          "name": "Popular (Hentai.ht)",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "hentaiht_latest",
+          "name": "Latest (Hentai.ht)",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hahomoe",
+      "name": "haho.moe",
+      "version": "1.0.0",
+      "filename": "hahomoe/hahomoe.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "series",
+        "movie"
+      ],
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hahomoe_popular",
+          "name": "Popular (haho.moe)",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "hahomoe_latest",
+          "name": "Latest (haho.moe)",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaicity",
+      "name": "HentaiCity",
+      "version": "1.0.0",
+      "filename": "hentaicity/hentaicity.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaicity_popular",
+          "name": "Popular (HentaiCity)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "hentaicity_latest",
+          "name": "Latest (HentaiCity)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hentaigasm",
+      "name": "Hentaigasm",
+      "version": "1.0.0",
+      "filename": "hentaigasm/hentaigasm.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "hentaigasm_popular",
+          "name": "Popular (Hentaigasm)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "hentaigasm_latest",
+          "name": "Latest (Hentaigasm)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xhamster",
+      "name": "xHamster",
+      "version": "1.0.0",
+      "filename": "xhamster/xhamster.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en",
+        "all"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "xhamster_popular",
+          "name": "Popular (xHamster)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "xhamster_latest",
+          "name": "Latest (xHamster)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roughpornme",
+      "name": "RoughPorn",
+      "version": "1.0.0",
+      "filename": "roughpornme/roughpornme.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "roughpornme_popular",
+          "name": "Popular (RoughPorn)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "roughpornme_latest",
+          "name": "Latest (RoughPorn)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sickr",
+      "name": "SickR",
+      "version": "1.0.0",
+      "filename": "sickr/sickr.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "sickr_popular",
+          "name": "Popular (SickR)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "sickr_latest",
+          "name": "Latest (SickR)",
           "type": "movie",
           "extra": [
             {

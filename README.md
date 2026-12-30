@@ -1,50 +1,53 @@
 # VyseTV-Extensions
 
-External scraper, manga/comic, and light novel extensions built for [VyseTV](https://github.com/WizardOfXerox/VyseTV).
+External scraper, manga/comic, photo gallery, and light novel extensions for **VyseTV**.
 
-Paste any `manifest.json` link below into **VyseTV → Settings → Addons** (or **Novels → Sources** for NovelBuddy).
+Every extension included in this repository passed a live end-to-end verification (`catalog -> meta -> chapters/episodes -> pages/streams -> HTTP 200/206 media`). Unverified, dead, Cloudflare-blocked, and unsupported-player sources are documented in [`SKIPPED.md`](SKIPPED.md).
 
-## Bundle Links
+## Extension Packs (Paste in `Settings -> Addons`)
 
-| Bundle | Includes | Install URL |
-| --- | --- | --- |
-| **All Video & Comic Scrapers** | AnimeXin, DonghuaStream, AnimeGG, AnimeKhor, KissAsian, KissKH, DramaBox, ReelShort, ShortTV, XoxoComic, MangaPill, Mgeko, Atsumaru, hanime.tv, Hentai Haven, HStream, HentaiMama, Pornhub, XVideos, Rule34Video, XNXX, EPorner, nHentai, 3Hentai, HentaiFox, HentaiEra | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/manifest.json` |
-| **18+ Scrapers Bundle** | hanime.tv, Hentai Haven, HStream, HentaiMama, Pornhub, XVideos, Rule34Video, XNXX, EPorner, nHentai, 3Hentai, HentaiFox, HentaiEra | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw.json` |
-| **SFW Scrapers Only** | AnimeXin, DonghuaStream, AnimeGG, AnimeKhor, KissAsian, KissKH, DramaBox, ReelShort, ShortTV, XoxoComic, MangaPill, Mgeko, Atsumaru | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/sfw.json` |
-| **Short Dramas (Shorts)** | DramaBox, ReelShort, ShortTV | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/shorts.json` |
-| **Light Novels** | NovelBuddy, Fiction Zone, Novelight, PawRead | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/novels.json` |
+Packs are split so VyseTV stays fast instead of loading 90+ scrapers in a single manifest:
 
-## Individual Extensions
+| Pack | Count | Raw Manifest URL |
+|---|---:|---|
+| **Curated Core (SFW + 18+ Video/Core)** | 33 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/manifest.json` |
+| **SFW Only** (Anime, Donghua, Dramas, Shorts, Manga) | 13 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/sfw.json` |
+| **18+ Video & Core** (EN/ALL Hentai Anime, Adult Video, Core Doujin) | 20 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw.json` |
+| **18+ Manga, Comics & API** (EN/ALL) | 25 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw_manga.json` |
+| **18+ Photo & Cosplay Galleries** | 6 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw_galleries.json` |
+| **18+ International** (ES, TH, AR, ID, TR, VI) | 19 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw_intl.json` |
+| **English Light Novels** (LNReader format) | 14 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/novels.json` |
 
-| Extension | Category | Features | Install URL |
-| --- | --- | --- | --- |
-| **AnimeXin** | Donghua & Anime (`series`, `movie`) | Ongoing, Latest & Movie catalogs, genre filters, Ok.ru 1080p MP4/HLS, Dood streams | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/animexin/manifest.json` |
-| **DonghuaStream** | Donghua & Anime (`series`, `movie`) | Latest, Ongoing & Movie catalogs, genre filters, Ok.ru, Dailymotion & Rumble streams | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/donghuastream/manifest.json` |
-| **KissKH** | Drama, Movies & Anime (`series`, `movie`) | 13,000+ Asian Dramas, Movies & Anime, country filters, direct HLS streams | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/kisskh/manifest.json` |
-| **DramaBox** | Short Dramas (`shorts`) | New & All Short Dramas, genre tags, search, free episodes (720p MP4 & HLS) | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/dramabox/manifest.json` |
-| **ReelShort** | Short Dramas (`shorts`) | Trending & All Short Dramas, genre tags, search, free episodes (SD/HD HLS) | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/reelshort/manifest.json` |
-| **ShortTV** | Short Dramas (`shorts`) | Trending & All Short Dramas, genre tags, search, free episodes (1080p/720p/480p HLS) | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/shorttv/manifest.json` |
-| **KissAsian** | Asian Drama (`series`, `movie`) | Korean & Chinese/Asian catalogs, country filters, multi-CDN HLS, SRT/VTT subtitles | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/kissasian/manifest.json` |
-| **XoxoComic** | Comics (`manga`) | Popular & Latest comics, publisher/genre filters (`Marvel`, `DC Comics`, `Manga`, etc.) | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/xoxocomic/manifest.json` |
-| **MangaPill** | Manga & Manhwa (`manga`) | Popular, Latest Chapters & New Manga, genre filters, high-res CDN pages | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/mangapill/manifest.json` |
-| **NovelBuddy** | Light Novels (`novel`) | Popular/Latest/Search, sort/status/genre filters, chapter HTML extraction | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/novelbuddy/manifest.json` |
-| **Fiction Zone** | Light Novels (`novel`) | JSON API Popular/Latest/Search, status/genre filters, 4,800+ chapters per novel | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/fictionzone/manifest.json` |
-| **hanime.tv** *(18+)* | Hentai (`series`, `movie`) | Popular, Latest & Most Viewed, tag filters, AES-GCM handshake HLS streams (`720p`/`480p`/`360p`) | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/hanime/manifest.json` |
-| **Hentai Haven** *(18+)* | Hentai (`series`, `movie`) | Latest & genre filters, multi-episode parsing, Octopus HLS/MP4 streams | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/hentaihaven/manifest.json` |
-| **HStream** *(18+)* | Hentai (`series`, `movie`) | Popular & Latest, tag filters, 4K/1080p/720p DASH + MP4 streams, ASS subtitles | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/hstream/manifest.json` |
-| **HentaiMama** *(18+)* | Hentai (`series`, `movie`) | Latest & Uncensored catalogs, genre filters, direct MP4/HLS streams | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/hentaimama/manifest.json` |
-| **Pornhub** *(18+)* | Adult Video (`movie`, `series`) | Most Viewed & Most Recent, categories, search, 1080p/720p/480p HLS + MP4 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/pornhub/manifest.json` |
-| **XVideos** *(18+)* | Adult Video (`movie`, `series`) | Best & New catalogs, tag filters, search, HLS + High/Low MP4 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/xvideos/manifest.json` |
-| **nHentai** *(18+)* | Doujin (`manga`) | English & All Latest catalogs, language/tag filters, full-resolution image pages | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nhentai/manifest.json` |
-| **3Hentai** *(18+)* | Doujin (`manga`) | English & All Popular catalogs, tag filters, full-resolution image pages | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/threehentai/manifest.json` |
-| **HentaiFox** *(18+)* | Doujin (`manga`) | English & All Latest galleries, tag filters, full-resolution `g_th` image pages | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/hentaifox/manifest.json` |
-| **HentaiEra** *(18+)* | Doujin (`manga`) | English & All Latest galleries, tag filters, full-resolution `g_th` image pages | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/hentaiera/manifest.json` |
-| **AnimeGG** | Anime (`series`, `movie`) | Latest Releases, Popular Anime, Search, Sub/Dub direct 1080p/720p/480p MP4 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/animegg/manifest.json` |
-| **AnimeKhor** | Donghua & Anime (`series`, `movie`) | Latest, Ongoing & Movie catalogs, genre filters, Ok.ru, Dailymotion & Rumble streams | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/animekhor/manifest.json` |
-| **Mgeko** | Manga & Manhwa (`manga`) | Latest Updates & Popular catalogs, full chapter lists, high-res CDN pages | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/mgeko/manifest.json` |
-| **Atsumaru** | Manga & Manhwa (`manga`) | Trending, Most Viewed & Latest Added (43k+ titles), genre filters, pagination, AVIF pages *(based on [phantomrider294/Atsumaru-VyseTV](https://github.com/phantomrider294/Atsumaru-VyseTV))* | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/atsumaru/manifest.json` |
-| **Novelight** | Light Novels (`novel`) | Popular/Latest/Search, AJAX chapter reader (free chapters) | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/novelight/manifest.json` |
-| **PawRead** | Light Novels (`novel`) | Popular/Latest/Search, `goC` full chapter lists (2,000+ chapters), clean HTML reader | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/pawread/manifest.json` |
-| **Rule34Video** *(18+)* | Adult Video (`movie`, `series`) | Latest & Top Rated catalogs, search, direct 1080p/720p/480p/360p MP4 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/rule34video/manifest.json` |
-| **XNXX** *(18+)* | Adult Video (`movie`, `series`) | Best & Top Hits catalogs, search, direct HLS adaptive + High/Low MP4 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/xnxx/manifest.json` |
-| **EPorner** *(18+)* | Adult Video (`movie`, `series`) | Official JSON API v2 Latest & Top Rated catalogs, search, direct MP4 streams | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/eporner/manifest.json` |
+Total unique live-verified extensions on disk: **97**.
+
+> **Note:** All 18+ entries are marked `"adult": true`. Enable adult content in VyseTV's **Content visibility** settings to browse them.
+
+## Recommended External Repos (Verified `200 OK` on `2026-12-31`)
+
+These third-party repositories work directly in VyseTV **Settings -> Addons** without duplicating your split packs:
+
+- **PanelQuarry (22 EN Manga & Webcomics):** `https://raw.githubusercontent.com/AAK1767/panelquarry-nuvio-providers/main/manifest.json`
+- **All-in-One-Nuvio (66 Movies/TV/Anime):** `https://raw.githubusercontent.com/NuvioPlugin/All-in-One-Nuvio/main/manifest.json`
+- **Streamline (25 Movies/TV/Anime):** `https://raw.githubusercontent.com/itsmeadarsh2008/Streamline/main/manifest.json`
+- **Zenda-Cross Vega Providers (43 SFW):** `https://raw.githubusercontent.com/Zenda-Cross/vega-providers/main/manifest.json`
+- **Zenda-Cross Vega Providers (3 NSFW):** `https://raw.githubusercontent.com/Zenda-Cross/vega-providers/main/manifest-nsfw.json`
+
+## Pack Breakdown
+
+### SFW (`sfw.json`, 13)
+`kissasian`, `xoxocomic`, `animexin`, `dramabox`, `reelshort`, `shorttv`, `kisskh`, `donghuastream`, `mangapill`, `animegg`, `animekhor`, `mgeko`, `atsumaru`
+
+### 18+ Video & Core (`nsfw.json`, 20)
+Existing 13 (`hanime`, `hentaihaven`, `hstream`, `hentaimama`, `pornhub`, `xvideos`, `xnxx`, `rule34video`, `eporner`, `nhentai`, `threehentai`, `hentaifox`, `hentaiera`) + 7 ported from Tadami (`hentaiht`, `hahomoe`, `hentaicity`, `hentaigasm`, `xhamster`, `roughpornme`, `sickr`).
+
+### 18+ Manga & Comics (`nsfw_manga.json`, 25)
+`allporncomicio`, `apcomics`, `cucumbermanga`, `hentaixdickgirl`, `hentaixyuri`, `manga18fx`, `hentaixcomic`, `hm2d`, `mangaforfreecom`, `mangamaniacs`, `manhwaclubnet`, `manga18x`, `mangacrazy`, `mangaforfree`, `manhwaden`, `mangafree`, `paritehaber`, `octopusmanga`, `asmhentai`, `hentaienvy`, `omegascans`, `e621`, `onlythebesthentai`, `manga18me`, `multporn`
+
+### 18+ Photo & Cosplay Galleries (`nsfw_galleries.json`, 6)
+`fourkhd`, `buondua`, `xiutaku`, `jjcos`, `ososedki`, `everiaclub`
+
+### 18+ International (`nsfw_intl.json`, 19)
+`minioppai` (ID anime), `bymichiscan` (ES), `apollcomics` (ES), `asialotus` (ES), `doujinza` (TH), `doujinmoon` (TH), `goddoujin` (TH), `cat300` (TH), `ecchidoujin` (TH), `ntrmanga` (TH), `arbxcomix` (AR), `empirewebtoon` (AR), `komikindo` (ID), `kanzenin` (ID), `komiktap` (ID), `lianscans` (ID), `mihentai` (ID), `laviniafansub` (TR), `truyentranhdammy` (VI)
+
+### English Light Novels (`novels.json`, 14)
+`novelbuddy`, `fictionzone`, `novelight`, `pawread`, `mtlnovel`, `ddlcom`, `mvlempyrcom`, `novelarrow`, `novelhi`, `lnheaven`, `fannovel`, `wuxiap`, `anfnet`, `readnovelfull`
