@@ -59,15 +59,20 @@ async function getCatalog(args) {
   var q = args || {};
   var extra = q.extra || {};
   var search = String(q.search || extra.search || '').trim();
+  var genre = String(q.genre || extra.genre || '').trim();
   var catalogId = String(q.catalogId || q.id || 'animegg_releases');
+  var page = Number(q.page || 0) || (Number(q.skip || extra.skip || 0) > 0 ? Math.floor(Number(q.skip || extra.skip) / 25) + 1 : 1);
+  if (page < 1) page = 1;
 
   var url;
   if (search) {
     url = BASE + '/search/?q=' + encodeURIComponent(search);
+  } else if (genre) {
+    url = BASE + '/genre/' + encodeURIComponent(genre.toLowerCase()) + (page > 1 ? '?page=' + page : '');
   } else if (catalogId === 'animegg_popular') {
-    url = BASE + '/popular-series';
+    url = BASE + '/popular-series' + (page > 1 ? '?page=' + page : '');
   } else {
-    url = BASE + '/releases';
+    url = BASE + '/releases' + (page > 1 ? '?page=' + page : '');
   }
 
   var html = await fetchText(url);
@@ -77,33 +82,58 @@ async function getCatalog(args) {
   var seen = {};
   var metas = [];
 
-  $('a[href*="/series/"], a.mse, ul.popanime li a, .newest a[href*="-episode-"]').each(function (_, el) {
-    var href = $(el).attr('href') || '';
-    var slug = cleanSlug(href);
-    if (!slug || seen[slug]) return;
-    if (slug.indexOf('/') >= 0) return;
+  function pushMeta(slug, title, poster) {
+    if (!slug || slug.indexOf('/') >= 0 || seen[slug]) return;
     seen[slug] = true;
-
-    var img = $(el).find('img').first();
-    var poster = absUrl(img.attr('data-src') || img.attr('src') || '');
-    var rawTitle =
-      $(el).find('.title, .anititle, strong, h2, h3').first().text().trim() ||
-      $(el).attr('title') ||
-      img.attr('alt') ||
-      $(el).text().trim() ||
-      titleFromSlug(slug);
-    var title = rawTitle.replace(/\s+/g, ' ').replace(/\s*Episode\s*\d+.*$/i, '').trim() || titleFromSlug(slug);
-
+    var cleanTitle = String(title || '')
+      .replace(/\s+/g, ' ')
+      .replace(/^\s*Watch Anime\s*$/i, '')
+      .replace(/\s*Episode\s*\d+.*$/i, '')
+      .trim() || titleFromSlug(slug);
     metas.push({
       id: slug,
       type: 'series',
-      name: title,
-      poster: poster,
+      name: cleanTitle,
+      poster: absUrl(poster),
       posterShape: 'poster'
     });
+  }
+
+  // /releases, /popular-series, and /genre/<name> put <img> in sibling .releaseImg/.img inside <li>/.fea
+  $('li.fea, .fea').each(function (_, el) {
+    var link = $(el).find('a.releaseLink, .rightpop a[href*="/series/"], a[href*="/series/"]').not('.fealink').first();
+    if (!link.length) link = $(el).find('a[href*="-episode-"]').first();
+    var href = link.attr('href') || '';
+    var slug = cleanSlug(href);
+    if (!slug) return;
+    var img = $(el).find('.releaseImg img, .img img, img').first();
+    var poster = img.attr('data-src') || img.attr('src') || '';
+    var title = link.text().trim() || img.attr('alt') || titleFromSlug(slug);
+    pushMeta(slug, title, poster);
   });
 
-  return { metas: metas.slice(0, 60) };
+  // /search/?q=... wraps both <img> and <h2> inside a.mse
+  if (!metas.length) {
+    $('a.mse, a[href*="/series/"], .newest a[href*="-episode-"]').each(function (_, el) {
+      var href = $(el).attr('href') || '';
+      var slug = cleanSlug(href);
+      if (!slug) return;
+      var img = $(el).find('img').first();
+      if (!img.length) img = $(el).closest('li, .media, .fea, .moose').find('img').first();
+      var poster = img.attr('data-src') || img.attr('src') || '';
+      var rawTitle =
+        $(el).find('h2, h3, .title, .anititle, strong').first().text().trim() ||
+        $(el).not('.fealink').text().trim() ||
+        img.attr('alt') ||
+        titleFromSlug(slug);
+      pushMeta(slug, rawTitle, poster);
+    });
+  }
+
+  var hasNext = !search && metas.length >= 20 && $('.pagination a[href*="page="], a[rel="next"]').length > 0;
+  var out = { metas: metas.slice(0, 60) };
+  if (hasNext) out.next = String(page + 1);
+  return out;
 }
 
 async function getMeta(args) {

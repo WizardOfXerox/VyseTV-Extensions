@@ -61,12 +61,26 @@ async function extractGUpload(src, label) {
   } catch (_) { return []; }
 }
 
-function toMetaItem(t) {
+function imageHeaders(ck) {
+  var h = { 'User-Agent': UA, Referer: BASE + '/' };
+  if (ck) h.Cookie = ck;
+  return h;
+}
+
+function toMetaItem(t, ck) {
   if (!t) return null;
   var slug = t.slug || '';
   var routeId = t.routeId || t.id || '';
   if (!slug && !routeId) return null;
-  return { id: routeId && slug ? (routeId + '|' + slug) : String(routeId || slug), type: 'series', name: String(t.name || t.english || slug), poster: t.coverFull || t.cover || '', posterShape: 'poster' };
+  var item = {
+    id: routeId && slug ? (routeId + '|' + slug) : String(routeId || slug),
+    type: 'series',
+    name: String(t.name || t.english || slug),
+    poster: t.coverFull || t.cover || '',
+    posterShape: 'poster'
+  };
+  if (item.poster) item.posterHeaders = imageHeaders(ck);
+  return item;
 }
 
 async function getCatalog(args) {
@@ -74,29 +88,40 @@ async function getCatalog(args) {
     var q = args || {};
     var extra = q.extra || {};
     var search = String(q.search || extra.search || '').trim();
+    var genre = String(q.genre || extra.genre || '').trim();
     var catalogId = String(q.catalogId || q.id || 'hentaiht_popular');
-    var page = Number(q.page || 0) || 1;
+    var page = Number(q.page || 0) || (Number(q.skip || extra.skip || 0) > 0 ? Math.floor(Number(q.skip || extra.skip) / 60) + 1 : 1);
+    if (page < 1) page = 1;
     var data;
     var list = [];
+    var hasNext = false;
     if (search) {
       data = await apiGet('/api/v1/catalog/search?q=' + encodeURIComponent(search));
       list = (data && data.titles) || [];
+    } else if (genre) {
+      data = await apiGet('/api/v1/catalog?page=' + page + '&tag=' + encodeURIComponent(genre));
+      list = (data && data.titles) || [];
+      hasNext = !!(data && data.page < data.totalPages);
     } else if (catalogId === 'hentaiht_latest') {
       data = await apiGet('/api/v1/catalog/releases?page=' + page);
       list = ((data && data.releases) || []).map(function (r) { return r && r.title; });
+      hasNext = !!(data && data.page < data.totalPages);
     } else {
       data = await apiGet('/api/v1/catalog/home');
       list = (data && data.popular) || [];
     }
+    var ck = await getAgeCookie();
     var seen = {};
     var metas = [];
     for (var i = 0; i < list.length; i++) {
-      var m = toMetaItem(list[i]);
+      var m = toMetaItem(list[i], ck);
       if (!m || seen[m.id]) continue;
       seen[m.id] = true;
       metas.push(m);
     }
-    return { metas: metas };
+    var out = { metas: metas };
+    if (hasNext) out.next = String(page + 1);
+    return out;
   } catch (e) { return { metas: [] }; }
 }
 
@@ -109,6 +134,7 @@ async function getMeta(args) {
     var slug = parts.length > 1 ? parts[1] : raw;
     var data = routeId ? await apiGet('/api/v1/catalog/titles/' + encodeURIComponent(routeId)) : null;
     if (!data || !data.title) return { meta: null };
+    var ck = await getAgeCookie();
     var t = data.title;
     var eps = t.episodes || data.episodes || [];
     var videos = eps.map(function (ep, i) {
@@ -119,7 +145,18 @@ async function getMeta(args) {
       videos = t.activeEpisodes.map(function (n) { return { id: '/api/v1/playback/' + encodeURIComponent(t.slug) + '/' + n, title: 'Episode ' + n, season: 1, episode: Number(n) }; });
     }
     videos.sort(function (a, b) { return a.episode - b.episode; });
-    return { meta: { id: raw, type: 'series', name: t.name || slug, poster: t.coverFull || t.cover || '', description: data.synopsis || '', genres: Array.isArray(t.tags) ? t.tags : [], videos: videos } };
+    var meta = {
+      id: raw,
+      type: 'series',
+      name: t.name || slug,
+      poster: t.coverFull || t.cover || '',
+      description: data.synopsis || '',
+      genres: Array.isArray(t.tags) ? t.tags : [],
+      videos: videos
+    };
+    if (t.banner) meta.background = t.banner;
+    if (meta.poster || meta.background) meta.posterHeaders = imageHeaders(ck);
+    return { meta: meta };
   } catch (e) { return { meta: null }; }
 }
 

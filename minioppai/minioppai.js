@@ -44,10 +44,20 @@ async function getCatalog(args) {
   try {
     var q = args || {}; var extra = q.extra || {};
     var search = String(q.search || extra.search || '').trim();
-    var page = Number(q.page || 0) || 1;
-    var url = search
-      ? BASE + '/page/' + page + '/?s=' + encodeURIComponent(search)
-      : BASE + '/anime/?page=' + page + '&order=update';
+    var genre = String(q.genre || extra.genre || '').trim();
+    var catalogId = String(q.catalogId || q.id || 'minioppai_popular');
+    var page = Number(q.page || 0) || (Number(q.skip || extra.skip || 0) > 0 ? Math.floor(Number(q.skip || extra.skip) / 20) + 1 : 1);
+    if (page < 1) page = 1;
+    var order = catalogId === 'minioppai_popular' ? 'popular' : 'update';
+    var url;
+    if (search) {
+      url = BASE + '/page/' + page + '/?s=' + encodeURIComponent(search);
+    } else if (genre) {
+      var gSlug = genre.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      url = BASE + '/anime/?genre[]=' + encodeURIComponent(gSlug) + '&order=' + order + '&page=' + page;
+    } else {
+      url = BASE + '/anime/?page=' + page + '&order=' + order;
+    }
     var res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
     if (res.status !== 200 || !res.text) return { metas: [] };
     var $ = cheerio.load(res.text);
@@ -57,13 +67,15 @@ async function getCatalog(args) {
       var id = normId(a.attr('href') || '');
       if (!id || id === '/' || id === '/anime/' || seen[id] || /\/list-mode\/|\/page\//i.test(id)) return;
       var img = $(el).find('img').first();
-      var title = ($(el).find('.tt, h2, h3').first().text() || a.attr('title') || img.attr('alt') || '').replace(/\s+/g, ' ').trim();
+      var title = ($(el).find('h2, h3').first().text() || a.attr('title') || img.attr('alt') || $(el).find('.tt').first().text() || '').replace(/\s+/g, ' ').trim();
       var poster = absUrl(img.attr('data-src') || img.attr('src') || '');
       if (!title) return;
       seen[id] = true;
       metas.push({ id: id, type: 'series', name: title, poster: poster, posterShape: 'poster' });
     });
-    return { metas: metas };
+    var out = { metas: metas };
+    if (metas.length >= 16) out.next = String(page + 1);
+    return out;
   } catch (e) { return { metas: [] }; }
 }
 
