@@ -24,6 +24,30 @@
       "lang": "English",
       "site": "https://fictionzone.net",
       "url": "fictionzone/fictionzone.js"
+    },
+    {
+      "id": "novelight",
+      "name": "Novelight",
+      "version": "1.0.0",
+      "types": [
+        "novel"
+      ],
+      "novel": true,
+      "lang": "English",
+      "site": "https://novelight.net",
+      "url": "novelight/novelight.js"
+    },
+    {
+      "id": "pawread",
+      "name": "PawRead",
+      "version": "1.0.0",
+      "types": [
+        "novel"
+      ],
+      "novel": true,
+      "lang": "English",
+      "site": "https://pawread.com",
+      "url": "pawread/pawread.js"
     }
   ]
 }

@@ -840,6 +840,162 @@
           ]
         }
       ]
+    },
+    {
+      "id": "rule34video",
+      "name": "Rule34Video",
+      "version": "1.0.0",
+      "filename": "rule34video/rule34video.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "rule34video_latest",
+          "name": "Latest Videos",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "rule34video_top",
+          "name": "Top Rated",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xnxx",
+      "name": "XNXX",
+      "version": "1.0.0",
+      "filename": "xnxx/xnxx.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "xnxx_best",
+          "name": "Best Videos",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "xnxx_hits",
+          "name": "Top Hits",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eporner",
+      "name": "EPorner",
+      "version": "1.0.0",
+      "filename": "eporner/eporner.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": [
+        "movie",
+        "series"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "eporner_latest",
+          "name": "Latest Videos",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "eporner_top",
+          "name": "Top Rated",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ]
     }
   ]
 }

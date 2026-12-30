@@ -1,0 +1,35 @@
+{
+  "name": "Mgeko Extension",
+  "scrapers": [
+    {
+      "id": "mgeko",
+      "name": "Mgeko",
+      "version": "1.0.0",
+      "filename": "mgeko.js",
+      "enabled": true,
+      "supportedTypes": ["manga"],
+      "contentLanguage": ["en"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "mgeko_latest",
+          "name": "Latest Updates",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        },
+        {
+          "id": "mgeko_popular",
+          "name": "Popular Manga",
+          "type": "manga",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

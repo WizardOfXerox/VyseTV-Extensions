@@ -8,11 +8,11 @@ Paste any `manifest.json` link below into **VyseTV → Settings → Addons** (or
 
 | Bundle | Includes | Install URL |
 | --- | --- | --- |
-| **All Video & Comic Scrapers** | AnimeXin, DonghuaStream, KissAsian, KissKH, DramaBox, ReelShort, ShortTV, XoxoComic, MangaPill, hanime.tv, Hentai Haven, HStream, HentaiMama, Pornhub, XVideos, nHentai, 3Hentai, HentaiFox, HentaiEra | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/manifest.json` |
-| **18+ Scrapers Bundle** | hanime.tv, Hentai Haven, HStream, HentaiMama, Pornhub, XVideos, nHentai, 3Hentai, HentaiFox, HentaiEra | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw.json` |
-| **SFW Scrapers Only** | AnimeXin, DonghuaStream, KissAsian, KissKH, DramaBox, ReelShort, ShortTV, XoxoComic, MangaPill | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/sfw.json` |
+| **All Video & Comic Scrapers** | AnimeXin, DonghuaStream, AnimeGG, AnimeKhor, KissAsian, KissKH, DramaBox, ReelShort, ShortTV, XoxoComic, MangaPill, Mgeko, hanime.tv, Hentai Haven, HStream, HentaiMama, Pornhub, XVideos, Rule34Video, XNXX, EPorner, nHentai, 3Hentai, HentaiFox, HentaiEra | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/manifest.json` |
+| **18+ Scrapers Bundle** | hanime.tv, Hentai Haven, HStream, HentaiMama, Pornhub, XVideos, Rule34Video, XNXX, EPorner, nHentai, 3Hentai, HentaiFox, HentaiEra | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw.json` |
+| **SFW Scrapers Only** | AnimeXin, DonghuaStream, AnimeGG, AnimeKhor, KissAsian, KissKH, DramaBox, ReelShort, ShortTV, XoxoComic, MangaPill, Mgeko | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/sfw.json` |
 | **Short Dramas (Shorts)** | DramaBox, ReelShort, ShortTV | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/shorts.json` |
-| **Light Novels** | NovelBuddy, Fiction Zone | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/novels.json` |
+| **Light Novels** | NovelBuddy, Fiction Zone, Novelight, PawRead | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/novels.json` |
 
 ## Individual Extensions
 
@@ -39,3 +39,11 @@ Paste any `manifest.json` link below into **VyseTV → Settings → Addons** (or
 | **3Hentai** *(18+)* | Doujin (`manga`) | English & All Popular catalogs, tag filters, full-resolution image pages | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/threehentai/manifest.json` |
 | **HentaiFox** *(18+)* | Doujin (`manga`) | English & All Latest galleries, tag filters, full-resolution `g_th` image pages | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/hentaifox/manifest.json` |
 | **HentaiEra** *(18+)* | Doujin (`manga`) | English & All Latest galleries, tag filters, full-resolution `g_th` image pages | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/hentaiera/manifest.json` |
+| **AnimeGG** | Anime (`series`, `movie`) | Latest Releases, Popular Anime, Search, Sub/Dub direct 1080p/720p/480p MP4 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/animegg/manifest.json` |
+| **AnimeKhor** | Donghua & Anime (`series`, `movie`) | Latest, Ongoing & Movie catalogs, genre filters, Ok.ru, Dailymotion & Rumble streams | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/animekhor/manifest.json` |
+| **Mgeko** | Manga & Manhwa (`manga`) | Latest Updates & Popular catalogs, full chapter lists, high-res CDN pages | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/mgeko/manifest.json` |
+| **Novelight** | Light Novels (`novel`) | Popular/Latest/Search, AJAX chapter reader (free chapters) | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/novelight/manifest.json` |
+| **PawRead** | Light Novels (`novel`) | Popular/Latest/Search, `goC` full chapter lists (2,000+ chapters), clean HTML reader | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/pawread/manifest.json` |
+| **Rule34Video** *(18+)* | Adult Video (`movie`, `series`) | Latest & Top Rated catalogs, search, direct 1080p/720p/480p/360p MP4 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/rule34video/manifest.json` |
+| **XNXX** *(18+)* | Adult Video (`movie`, `series`) | Best & Top Hits catalogs, search, direct HLS adaptive + High/Low MP4 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/xnxx/manifest.json` |
+| **EPorner** *(18+)* | Adult Video (`movie`, `series`) | Official JSON API v2 Latest & Top Rated catalogs, search, direct MP4 streams | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/eporner/manifest.json` |

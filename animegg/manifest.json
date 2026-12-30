@@ -1,0 +1,35 @@
+{
+  "name": "AnimeGG Extension",
+  "scrapers": [
+    {
+      "id": "animegg",
+      "name": "AnimeGG",
+      "version": "1.0.0",
+      "filename": "animegg.js",
+      "enabled": true,
+      "supportedTypes": ["series", "movie"],
+      "contentLanguage": ["en", "ja"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "animegg_releases",
+          "name": "Latest Releases",
+          "type": "series",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        },
+        {
+          "id": "animegg_popular",
+          "name": "Popular Anime",
+          "type": "series",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

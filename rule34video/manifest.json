@@ -1,0 +1,36 @@
+{
+  "name": "Rule34Video Extension",
+  "scrapers": [
+    {
+      "id": "rule34video",
+      "name": "Rule34Video",
+      "version": "1.0.0",
+      "filename": "rule34video.js",
+      "enabled": true,
+      "adult": true,
+      "supportedTypes": ["movie", "series"],
+      "contentLanguage": ["en"],
+      "resources": ["catalog", "meta", "stream"],
+      "catalogs": [
+        {
+          "id": "rule34video_latest",
+          "name": "Latest Videos",
+          "type": "movie",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        },
+        {
+          "id": "rule34video_top",
+          "name": "Top Rated",
+          "type": "movie",
+          "extra": [
+            { "name": "search", "isRequired": false },
+            { "name": "skip", "isRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}
