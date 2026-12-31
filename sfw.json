@@ -4,7 +4,7 @@
     {
       "id": "kissasian",
       "name": "KissAsian",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "filename": "kissasian/kissasian.js",
       "enabled": true,
       "supportedTypes": [
@@ -16,7 +16,8 @@
         "ko",
         "zh",
         "ja",
-        "th"
+        "th",
+        "tl"
       ],
       "resources": [
         "catalog",
@@ -69,6 +70,21 @@
                 "Hong Kong",
                 "Philippines"
               ]
+            }
+          ]
+        },
+        {
+          "id": "kissasian_pinoy",
+          "name": "Philippines Drama & Movies",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
             }
           ]
         }
@@ -521,7 +537,7 @@
     {
       "id": "kisskh",
       "name": "KissKH",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "kisskh/kisskh.js",
       "enabled": true,
       "supportedTypes": [
@@ -533,7 +549,8 @@
         "ko",
         "zh",
         "ja",
-        "th"
+        "th",
+        "tl"
       ],
       "resources": [
         "catalog",
@@ -596,6 +613,21 @@
           "extra": [
             {
               "name": "search",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "kisskh_pinoy",
+          "name": "Philippines Drama & Movies",
+          "type": "series",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "skip",
               "isRequired": false
             }
           ]
@@ -1010,6 +1042,56 @@
           ]
         }
       ]
+    },
+    {
+      "id": "pinoymoviepedia",
+      "name": "PinoyMoviepedia",
+      "version": "1.0.0",
+      "filename": "pinoymoviepedia/pinoymoviepedia.js",
+      "enabled": true,
+      "supportedTypes": [
+        "movie"
+      ],
+      "contentLanguage": [
+        "tl",
+        "en"
+      ],
+      "resources": [
+        "catalog",
+        "meta",
+        "stream"
+      ],
+      "catalogs": [
+        {
+          "id": "pinoymoviepedia_movies",
+          "name": "Filipino Movies",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "2026",
+                "2025",
+                "2024",
+                "2023",
+                "2022",
+                "2021",
+                "2020"
+              ]
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        }
+      ],
+      "description": "Filipino & Tagalog-dubbed movies via Pinoymoviepedia (ABStream HLS + VOE backup)."
     }
   ]
 }

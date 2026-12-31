@@ -11,8 +11,8 @@ Packs are split so VyseTV stays fast instead of loading 90+ scrapers in a single
 | Pack | Count | Raw Manifest URL |
 |---|---:|---|
 | **Everything (SFW + All 18+ Video/Manga/Galleries/Intl)** | 84 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/all.json` |
-| **Curated Core (SFW + 18+ Video/Core)** | 34 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/manifest.json` |
-| **SFW Only** (Anime, Donghua, Dramas, Shorts, Manga) | 13 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/sfw.json` |
+| **Curated Core (SFW + 18+ Video/Core)** | 35 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/manifest.json` |
+| **SFW Only** (Anime, Donghua, Dramas, Filipino, Shorts, Manga) | 14 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/sfw.json` |
 | **18+ Video & Core** (EN/ALL Hentai Anime, Adult Video, Core Doujin) | 21 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw.json` |
 | **18+ Manga, Comics & API** (EN/ALL) | 25 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw_manga.json` |
 | **18+ Photo & Cosplay Galleries** | 6 | `https://raw.githubusercontent.com/WizardOfXerox/VyseTV-Extensions/main/nsfw_galleries.json` |
@@ -35,8 +35,8 @@ These third-party repositories work directly in VyseTV **Settings -> Addons** wi
 
 ## Pack Breakdown
 
-### SFW (`sfw.json`, 13)
-`kissasian`, `xoxocomic`, `animexin`, `dramabox`, `reelshort`, `shorttv`, `kisskh`, `donghuastream`, `mangapill`, `animegg`, `animekhor`, `mgeko`, `atsumaru`
+### SFW (`sfw.json`, 14)
+`kissasian`, `xoxocomic`, `animexin`, `dramabox`, `reelshort`, `shorttv`, `kisskh`, `donghuastream`, `mangapill`, `animegg`, `animekhor`, `mgeko`, `atsumaru`, `pinoymoviepedia`
 
 ### 18+ Video & Core (`nsfw.json`, 21)
 Existing 13 (`hanime`, `hentaihaven`, `hstream`, `hentaimama`, `pornhub`, `xvideos`, `xnxx`, `rule34video`, `eporner`, `nhentai`, `threehentai`, `hentaifox`, `hentaiera`) + 7 ported from Tadami (`hentaiht`, `hahomoe`, `hentaicity`, `hentaigasm`, `xhamster`, `roughpornme`, `sickr`, `rouvideo` *(requires VyseTV with `PngHlsProxy` for `roUd` PNG-wrapped HLS)*).

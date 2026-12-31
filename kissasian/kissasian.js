@@ -1,9 +1,9 @@
-// KissAsian scraper extension for VyseTV (https://kissasian.com.gr)
-// Resolves regional Asian drama catalogs, episodes, dual-CDN HLS streams, and SRT/VTT subtitles.
+// KissAsian scraper extension for VyseTV (https://kissasian.com.ci)
+// Resolves regional Asian & Filipino drama/movie catalogs, episodes, dual-CDN HLS streams, and SRT/VTT subtitles.
 
 var cheerio = require('cheerio');
 
-var BASE = 'https://kissasian.com.gr';
+var BASE = 'https://kissasian.com.ci';
 var UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
@@ -83,6 +83,8 @@ async function getCatalog(args) {
     url = BASE + countryPath(genre) + (page > 1 ? 'page/' + page + '/' : '');
   } else if (catalogId === 'kissasian_cdrama') {
     url = BASE + '/country/china/' + (page > 1 ? 'page/' + page + '/' : '');
+  } else if (catalogId === 'kissasian_pinoy') {
+    url = BASE + '/country/philippines/' + (page > 1 ? 'page/' + page + '/' : '');
   } else {
     url = BASE + '/country/south-korea/' + (page > 1 ? 'page/' + page + '/' : '');
   }

@@ -193,7 +193,7 @@ async function getCatalog(args) {
   if (catalogId === 'kisskh_movies' || reqType === 'movie') apiType = 2;
   else if (catalogId === 'kisskh_anime') apiType = 3;
   else if (catalogId === 'kisskh_series') apiType = 1;
-  var country = COUNTRY_IDS[genre.toLowerCase()] || 0;
+  var country = catalogId === 'kisskh_pinoy' ? 8 : (COUNTRY_IDS[genre.toLowerCase()] || 0);
   var res = await fetchApiJson('/api/DramaList/List?page=' + page + '&type=' + apiType + '&sub=0&country=' + country + '&status=0&order=2&pageSize=24');
   if (!res || !res.data || !Array.isArray(res.data.data)) return { metas: [] };
 
