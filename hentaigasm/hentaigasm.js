@@ -223,19 +223,30 @@ async function getStreams(id) {
     if (res.status !== 200 || !res.text) return [];
     var streams = [];
     var seen = {};
+    function variantFor(u, slug) {
+      var probe = (String(u || '') + ' ' + String(slug || '')).toLowerCase();
+      if (/(?:^|[^a-z])raw(?:[^a-z]|$)/.test(probe)) return { label: 'Raw', hardsub: false };
+      if (/(?:^|[^a-z])dubbed(?:[^a-z]|$)/.test(probe)) return { label: 'Dubbed', hardsub: false };
+      if (/(?:^|[^a-z])subbed(?:[^a-z]|$)/.test(probe)) return { label: 'Hardsub EN', hardsub: true };
+      return { label: '', hardsub: false };
+    }
     function add(raw, label) {
       var u = absUrl(raw);
       if (!u || !/^https?:\/\//i.test(u) || seen[u]) return;
       seen[u] = true;
       var host = (u.match(/^https?:\/\/([^/]+)/i) || [])[1] || 'MP4';
-      streams.push({
+      var v = variantFor(u, clean);
+      var baseLabel = label || ('Hentaigasm (' + host + ')');
+      var entry = {
         name: 'Hentaigasm',
-        title: label || ('Hentaigasm (' + host + ')'),
+        title: v.label ? (baseLabel + ' · ' + v.label) : baseLabel,
         quality: 'HD',
         url: u,
         type: u.indexOf('.m3u8') >= 0 ? 'hls' : 'mp4',
         headers: { Referer: BASE + '/', 'User-Agent': UA }
-      });
+      };
+      if (v.hardsub) entry.hardsub = true;
+      streams.push(entry);
     }
     var jwRe = /file\s*:\s*["'](https?:\/\/[^"']+\.mp4[^"']*)["']/gi;
     var m;
