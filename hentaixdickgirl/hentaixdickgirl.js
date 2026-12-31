@@ -37,12 +37,12 @@ async function getCatalog(args) {
     if (search) {
       url = BASE + '/page/' + page + '/?s=' + encodeURIComponent(search) + '&post_type=wp-manga';
     } else {
-      url = BASE + '/manga/page/' + page + '/?m_orderby=latest';
+      url = page > 1 ? BASE + '/page/' + page + '/' : BASE + '/';
     }
-    var res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
+    var res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' }, timeout: 20000 });
     if (res.status !== 200 || !res.text) {
-      url = search ? BASE + '/?s=' + encodeURIComponent(search) + '&post_type=wp-manga' : BASE + '/manga/?m_orderby=latest';
-      res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
+      url = search ? BASE + '/?s=' + encodeURIComponent(search) + '&post_type=wp-manga' : BASE + '/page/' + (page > 1 ? page : 2) + '/';
+      res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' }, timeout: 20000 });
     }
     if (res.status !== 200 || !res.text) return { metas: [] };
     var $ = cheerio.load(res.text);

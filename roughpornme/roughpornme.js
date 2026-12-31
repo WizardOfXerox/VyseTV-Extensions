@@ -19,10 +19,12 @@ async function getCatalog(args) {
     var q = args || {};
     var extra = q.extra || {};
     var search = String(q.search || extra.search || '').trim();
+    var catalogId = String(q.catalogId || q.id || 'roughpornme_popular');
+    var sort = catalogId === 'roughpornme_latest' ? 'latest' : 'popular';
     var page = Number(q.page || 0) || 1;
     var url = search
       ? BASE + '/en/search/' + page + '/?q=' + encodeURIComponent(search).replace(/%20/g, '+')
-      : BASE + '/en/category/112853074/Brazil/popular/' + page + '/';
+      : BASE + '/en/category/112853074/Brazil/' + sort + '/' + page + '/';
     var res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
     if (res.status !== 200 || !res.text) return { metas: [] };
     var $ = cheerio.load(res.text);

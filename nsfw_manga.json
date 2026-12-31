@@ -112,7 +112,7 @@
     {
       "id": "hentaixdickgirl",
       "name": "HentaiXDickgirl",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "hentaixdickgirl/hentaixdickgirl.js",
       "enabled": true,
       "adult": true,
@@ -239,42 +239,6 @@
         {
           "id": "hentaixcomic_latest",
           "name": "Latest (HentaiXComic)",
-          "type": "manga",
-          "extra": [
-            {
-              "name": "search",
-              "isRequired": false
-            },
-            {
-              "name": "skip",
-              "isRequired": false
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "hm2d",
-      "name": "HM2D",
-      "version": "1.0.0",
-      "filename": "hm2d/hm2d.js",
-      "enabled": true,
-      "adult": true,
-      "supportedTypes": [
-        "manga"
-      ],
-      "contentLanguage": [
-        "en"
-      ],
-      "resources": [
-        "catalog",
-        "meta",
-        "stream"
-      ],
-      "catalogs": [
-        {
-          "id": "hm2d_latest",
-          "name": "Latest (HM2D)",
           "type": "manga",
           "extra": [
             {
@@ -869,7 +833,7 @@
     {
       "id": "multporn",
       "name": "Multporn",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "multporn/multporn.js",
       "enabled": true,
       "adult": true,

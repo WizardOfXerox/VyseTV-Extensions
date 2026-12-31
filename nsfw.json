@@ -1448,7 +1448,7 @@
     {
       "id": "hentaigasm",
       "name": "Hentaigasm",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "filename": "hentaigasm/hentaigasm.js",
       "enabled": true,
       "adult": true,
@@ -1626,7 +1626,7 @@
     {
       "id": "roughpornme",
       "name": "RoughPorn",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "roughpornme/roughpornme.js",
       "enabled": true,
       "adult": true,
@@ -1678,7 +1678,7 @@
     {
       "id": "sickr",
       "name": "SickR",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "filename": "sickr/sickr.js",
       "enabled": true,
       "adult": true,

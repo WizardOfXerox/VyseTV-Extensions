@@ -19,10 +19,11 @@ async function getCatalog(args) {
     var q = args || {};
     var extra = q.extra || {};
     var search = String(q.search || extra.search || '').trim();
+    var catalogId = String(q.catalogId || q.id || 'sickr_latest');
     var page = Number(q.page || 0) || 1;
     var url = search
       ? BASE + '/search/?q=' + encodeURIComponent(search).replace(/%20/g, '+') + (page > 1 ? '&from_videos=' + page : '')
-      : BASE + '/latest-updates/' + page + '/';
+      : BASE + '/' + (catalogId === 'sickr_popular' ? 'most-popular' : 'latest-updates') + '/' + page + '/';
     var res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
     if (res.status !== 200 || !res.text) return { metas: [] };
     var $ = cheerio.load(res.text);

@@ -107,6 +107,7 @@ async function getCatalog(args) {
     var extra = q.extra || {};
     var search = String(q.search || extra.search || '').trim();
     var genre = String(q.genre || extra.genre || '').trim();
+    var catalogId = String(q.catalogId || q.id || 'hentaigasm_latest');
     var page = Number(q.page || 0) || (Number(q.skip || extra.skip || 0) > 0 ? Math.floor(Number(q.skip || extra.skip) / 20) + 1 : 1);
     if (page < 1) page = 1;
     var url;
@@ -115,6 +116,8 @@ async function getCatalog(args) {
     } else if (genre) {
       var gSlug = slugify(genre);
       url = page > 1 ? BASE + '/genre/' + gSlug + '/page/' + page + '/' : BASE + '/genre/' + gSlug + '/';
+    } else if (catalogId === 'hentaigasm_popular') {
+      url = page > 1 ? BASE + '/page/' + page + '/?orderby=views' : BASE + '/?orderby=views';
     } else {
       url = page > 1 ? BASE + '/page/' + page + '/' : BASE + '/';
     }

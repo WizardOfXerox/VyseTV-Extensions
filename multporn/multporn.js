@@ -14,15 +14,28 @@ async function getCatalog(args) {
     if (res.status !== 200 || !res.text) return { metas: [] };
     var $ = cheerio.load(res.text);
     var metas = []; var seen = {};
-    $('a[href^="/comics/"]').each(function (_, el) {
-      var id = normId($(el).attr('href') || '');
+    $('td').has('a[href^="/comics/"]').each(function (_, el) {
+      var a = $(el).find('a[href^="/comics/"]:has(img)').first();
+      if (!a.length) a = $(el).find('a[href^="/comics/"]').first();
+      var id = normId(a.attr('href') || '');
       if (!id || id === '/comics/' || seen[id]) return;
       var img = $(el).find('img').first();
-      var title = (img.attr('alt') || $(el).attr('title') || $(el).text() || '').replace(/\s+/g, ' ').trim();
+      var title = ($(el).find('strong a').first().text() || img.attr('title') || img.attr('alt') || a.text() || '').replace(/\s+/g, ' ').trim();
       if (!title || title.length < 2) return;
       seen[id] = true;
-      metas.push({ id: id, type: 'manga', name: title, poster: absUrl(img.attr('src') || ''), posterShape: 'poster' });
+      metas.push({ id: id, type: 'manga', name: title, poster: absUrl(img.attr('src') || img.attr('data-src') || ''), posterShape: 'poster' });
     });
+    if (!metas.length) {
+      $('a[href^="/comics/"]:has(img)').each(function (_, el) {
+        var id = normId($(el).attr('href') || '');
+        if (!id || id === '/comics/' || seen[id]) return;
+        var img = $(el).find('img').first();
+        var title = (img.attr('title') || img.attr('alt') || $(el).attr('title') || '').replace(/\s+/g, ' ').trim();
+        if (!title || title.length < 2) return;
+        seen[id] = true;
+        metas.push({ id: id, type: 'manga', name: title, poster: absUrl(img.attr('src') || img.attr('data-src') || ''), posterShape: 'poster' });
+      });
+    }
     return { metas: metas };
   } catch (e) { return { metas: [] }; }
 }
