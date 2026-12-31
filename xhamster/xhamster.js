@@ -28,7 +28,7 @@ async function getCatalog(args) {
     var url;
     if (search) {
       url = BASE + '/search/' + encodeURIComponent(search) + (page > 1 ? '?page=' + page : '');
-    } else if (catalogId === 'xhamster_newest') {
+    } else if (catalogId === 'xhamster_latest' || catalogId === 'xhamster_newest') {
       url = BASE + '/newest' + (page > 1 ? '/' + page : '');
     } else {
       url = BASE + '/best/weekly' + (page > 1 ? '/' + page : '');

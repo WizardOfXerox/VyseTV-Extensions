@@ -401,7 +401,7 @@
     {
       "id": "pornhub",
       "name": "Pornhub",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "filename": "pornhub/pornhub.js",
       "enabled": true,
       "adult": true,
@@ -464,6 +464,43 @@
             {
               "name": "search",
               "isRequired": false
+            },
+            {
+              "name": "skip",
+              "isRequired": false
+            }
+          ]
+        },
+        {
+          "id": "pornhub_top",
+          "name": "Top Rated (Pornhub)",
+          "type": "movie",
+          "extra": [
+            {
+              "name": "search",
+              "isRequired": false
+            },
+            {
+              "name": "genre",
+              "isRequired": false,
+              "options": [
+                "Amateur",
+                "Anal",
+                "Asian",
+                "Big Tits",
+                "Blowjob",
+                "Cosplay",
+                "Creampie",
+                "Hentai",
+                "Japanese",
+                "Latina",
+                "Lesbian",
+                "MILF",
+                "POV",
+                "Public",
+                "Teen",
+                "Threesome"
+              ]
             },
             {
               "name": "skip",
@@ -848,7 +885,7 @@
     {
       "id": "rule34video",
       "name": "Rule34Video",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "filename": "rule34video/rule34video.js",
       "enabled": true,
       "adult": true,
@@ -1004,7 +1041,7 @@
     {
       "id": "hentaiht",
       "name": "Hentai.ht",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "filename": "hentaiht/hentaiht.js",
       "enabled": true,
       "adult": true,
@@ -1306,7 +1343,7 @@
     {
       "id": "hentaicity",
       "name": "HentaiCity",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "filename": "hentaicity/hentaicity.js",
       "enabled": true,
       "adult": true,
@@ -1411,7 +1448,7 @@
     {
       "id": "hentaigasm",
       "name": "Hentaigasm",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "filename": "hentaigasm/hentaigasm.js",
       "enabled": true,
       "adult": true,
@@ -1536,7 +1573,7 @@
     {
       "id": "xhamster",
       "name": "xHamster",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "filename": "xhamster/xhamster.js",
       "enabled": true,
       "adult": true,

@@ -74,7 +74,7 @@ async function getCatalog(args) {
       metas.push({ id: id, type: 'series', name: title, poster: poster, posterShape: 'poster' });
     });
     var out = { metas: metas };
-    if (metas.length >= 16) out.next = String(page + 1);
+    if (metas.length >= 16) out.nextPageToken = String(page + 1);
     return out;
   } catch (e) { return { metas: [] }; }
 }

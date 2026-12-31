@@ -132,7 +132,7 @@ async function getCatalog(args) {
 
   var hasNext = !search && metas.length >= 20 && $('.pagination a[href*="page="], a[rel="next"]').length > 0;
   var out = { metas: metas.slice(0, 60) };
-  if (hasNext) out.next = String(page + 1);
+  if (hasNext) out.nextPageToken = String(page + 1);
   return out;
 }
 

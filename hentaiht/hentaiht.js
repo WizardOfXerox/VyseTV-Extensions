@@ -120,7 +120,7 @@ async function getCatalog(args) {
       metas.push(m);
     }
     var out = { metas: metas };
-    if (hasNext) out.next = String(page + 1);
+    if (hasNext) out.nextPageToken = String(page + 1);
     return out;
   } catch (e) { return { metas: [] }; }
 }

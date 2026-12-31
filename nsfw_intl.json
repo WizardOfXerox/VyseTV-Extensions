@@ -4,7 +4,7 @@
     {
       "id": "minioppai",
       "name": "MiniOppai (ID)",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "filename": "minioppai/minioppai.js",
       "enabled": true,
       "adult": true,

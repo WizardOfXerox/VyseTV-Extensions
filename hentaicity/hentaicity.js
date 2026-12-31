@@ -95,7 +95,7 @@ async function getCatalog(args) {
       }
     }
     var out = { metas: metas };
-    if (items.length >= 20) out.next = String(page + 1);
+    if (items.length >= 20) out.nextPageToken = String(page + 1);
     return out;
   } catch (e) {
     return { metas: [] };

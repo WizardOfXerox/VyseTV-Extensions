@@ -64,7 +64,12 @@ async function getCatalog(args) {
     seen[id] = true;
 
     var img = $(el).find('img').first();
-    var poster = absUrl(img.attr('data-original') || img.attr('data-src') || img.attr('src') || '');
+    var poster =
+      absUrl(img.attr('data-original')) ||
+      absUrl(img.attr('data-src')) ||
+      absUrl(img.attr('data-rd-src')) ||
+      absUrl(img.attr('data-rd-jpg')) ||
+      absUrl(img.attr('src'));
     var title = (
       $(el).find('.thumb_title, .title').first().text() ||
       a.attr('title') ||
