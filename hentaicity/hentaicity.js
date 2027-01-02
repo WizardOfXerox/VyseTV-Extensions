@@ -71,10 +71,28 @@ function cleanKey(s) {
   return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
+function sleep(ms) {
+  return new Promise(function (resolve) { setTimeout(resolve, ms); });
+}
+
+async function fetchPage(url) {
+  var last = { status: 0, text: '' };
+  for (var attempt = 0; attempt < 3; attempt++) {
+    var res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
+    last = res || { status: 0, text: '' };
+    if (last.status === 200 && last.text) return last;
+    if (last.status !== 503 && last.status !== 429 && last.status !== 502 && last.status !== 504 && last.status !== 0) {
+      return last;
+    }
+    if (attempt < 2) await sleep(500 * (attempt + 1));
+  }
+  return last;
+}
+
 async function fetchVideoDetail(path) {
   var norm = normalizeVideoPath(path);
   var url = /^https?:\/\//i.test(norm) ? norm : BASE + (norm.charAt(0) === '/' ? norm : '/' + norm);
-  var res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
+  var res = await fetchPage(url);
   if (res.status !== 200 || !res.text) return null;
   var $ = cheerio.load(res.text);
   return {
@@ -100,7 +118,7 @@ async function getCatalog(args) {
     var url = search
       ? searchUrl(search, page)
       : BASE + '/videos/straight/' + catSlug + '-' + (isLatest ? 'recent' : 'popular') + pStr + '.html';
-    var res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
+    var res = await fetchPage(url);
     if (res.status !== 200 || !res.text) return { metas: [] };
     var $ = cheerio.load(res.text);
     var items = parseVideos($);
@@ -156,8 +174,9 @@ async function getMeta(args) {
     var matched = [];
     var seen = {};
     var poster = '';
+    var fbDetail = null;
     for (var qi = 0; qi < queries.length && matched.length === 0; qi++) {
-      var sr = await http(searchUrl(queries[qi], 1), { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
+      var sr = await fetchPage(searchUrl(queries[qi], 1));
       if (sr.status !== 200 || !sr.text) continue;
       var $s = cheerio.load(sr.text);
       var items = parseVideos($s);
@@ -182,13 +201,13 @@ async function getMeta(args) {
     }
 
     if (fallbackPath && /^\/video\//i.test(fallbackPath) && !seen[fallbackPath]) {
-      var fb = await fetchVideoDetail(fallbackPath);
-      if (fb) {
-        if (!poster && fb.poster) poster = fb.poster;
-        var fbInfo = parseSeriesInfo(fb.name);
+      fbDetail = await fetchVideoDetail(fallbackPath);
+      if (fbDetail) {
+        if (!poster && fbDetail.poster) poster = fbDetail.poster;
+        var fbInfo = parseSeriesInfo(fbDetail.name);
         var epNum = fbInfo ? fbInfo.epNum : 1;
         matched.push({
-          id: fb.path,
+          id: fbDetail.path,
           title: 'Episode ' + epNum + (fbInfo && fbInfo.note ? ' (' + fbInfo.note + ')' : ''),
           overview: fbInfo ? fbInfo.subtitle : undefined,
           season: 1,
@@ -203,14 +222,16 @@ async function getMeta(args) {
     });
     if (!matched.length) return { meta: null };
 
-    var detail = await fetchVideoDetail(matched[0].id);
+    var detail = (fbDetail && fbDetail.path === matched[0].id)
+      ? fbDetail
+      : (await fetchVideoDetail(matched[0].id)) || fbDetail;
     return {
       meta: {
         id: id,
         type: 'series',
         name: seriesName,
-        poster: poster || (detail && detail.poster) || '',
-        description: (detail && detail.description) || '',
+        poster: poster || (detail && detail.poster) || (fbDetail && fbDetail.poster) || '',
+        description: (detail && detail.description) || (fbDetail && fbDetail.description) || '',
         videos: matched
       }
     };
@@ -240,7 +261,7 @@ async function getStreams(id) {
     }
     path = normalizeVideoPath(path);
     var url = /^https?:\/\//i.test(path) ? path : BASE + (path.charAt(0) === '/' ? path : '/' + path);
-    var res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
+    var res = await fetchPage(url);
     if (res.status !== 200 || !res.text) return [];
     var $ = cheerio.load(res.text);
     var streams = [];

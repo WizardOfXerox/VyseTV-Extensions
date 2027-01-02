@@ -1343,7 +1343,7 @@
     {
       "id": "hentaicity",
       "name": "HentaiCity",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "filename": "hentaicity/hentaicity.js",
       "enabled": true,
       "adult": true,
