@@ -38,7 +38,9 @@ async function getCatalog(args) {
     var extra = q.extra || {};
     var search = String(q.search || extra.search || '').trim();
     var catalogId = String(q.catalogId || q.id || 'rouvideo_popular');
-    var page = Number(q.page || 0) || 1;
+    var skip = Number(q.skip || extra.skip || 0) || 0;
+    var page = Number(q.page || q.pageToken || 0) || (skip > 0 ? Math.floor(skip / 24) + 1 : 1);
+    if (page < 1) page = 1;
     var url = search
       ? BASE + '/search?q=' + encodeURIComponent(search) + '&page=' + page
       : BASE + '/v?order=' + (catalogId === 'rouvideo_latest' ? 'createdAt' : 'likeCount') + '&page=' + page;
@@ -49,7 +51,7 @@ async function getCatalog(args) {
     var seen = {};
     $('a[href^="/v/"]').each(function (_, el) {
       var href = $(el).attr('href') || '';
-      var m = href.match(/^\/v\/([a-z0-9]{10,})$/i);
+      var m = href.match(/^\/v\/([a-z0-9]{8,})(?:\/|$|\?)/i);
       if (!m) return;
       var id = m[1];
       if (seen[id]) return;
@@ -60,7 +62,9 @@ async function getCatalog(args) {
       seen[id] = true;
       metas.push({ id: id, type: 'movie', name: title, poster: poster, posterShape: 'landscape' });
     });
-    return { metas: metas };
+    var out = { metas: metas };
+    if (metas.length >= 20) out.nextPageToken = String(page + 1);
+    return out;
   } catch (e) {
     return { metas: [] };
   }
@@ -68,12 +72,12 @@ async function getCatalog(args) {
 
 async function getMeta(args) {
   try {
-    var id = String((args && args.id) || '').replace(/^.*\/v\//, '').replace(/^\/+|\/+$/g, '');
+    var id = String((args && args.id) || '').replace(/^.*\/v\//, '').replace(/[?#].*$/, '').replace(/^\/+|\/+$/g, '');
     if (!id) return { meta: null };
     var res = await http(BASE + '/v/' + encodeURIComponent(id), { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
     if (res.status !== 200 || !res.text) return { meta: null };
     var $ = cheerio.load(res.text);
-    var title = ($('meta[property="og:title"]').attr('content') || $('h1').first().text() || id).replace(/\s*-\s*肉視頻.*$/, '').trim();
+    var title = ($('meta[property="og:title"]').attr('content') || $('h1').first().text() || id).replace(/\s*-\s*[肉肉][視视][頻频].*$/, '').trim();
     var poster = absUrl($('meta[property="og:image"]').attr('content') || '');
     var desc = ($('meta[name="description"]').attr('content') || '').trim();
     return {
@@ -93,7 +97,7 @@ async function getMeta(args) {
 
 async function getStreams(id) {
   try {
-    var clean = String(id || '').replace(/^.*\/v\//, '').replace(/^\/+|\/+$/g, '');
+    var clean = String(id || '').replace(/^.*\/v\//, '').replace(/[?#].*$/, '').replace(/^\/+|\/+$/g, '');
     if (!clean) return [];
     var pageUrl = BASE + '/v/' + encodeURIComponent(clean);
     var res = await http(pageUrl, { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
@@ -108,7 +112,7 @@ async function getStreams(id) {
       type: 'hls',
       headers: { Referer: pageUrl, Origin: BASE, 'User-Agent': UA }
     }];
-    if (ev && ev.thumbVTTUrl) out[0].thumbs = absUrl(ev.thumbVTTUrl);
+    if (ev && ev.thumbVTTUrl) out[0].thumbsVtt = absUrl(ev.thumbVTTUrl);
     return out;
   } catch (e) {
     return [];
