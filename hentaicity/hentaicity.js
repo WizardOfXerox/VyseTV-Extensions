@@ -35,14 +35,29 @@ function parseSeriesInfo(rawTitle) {
   };
 }
 
+function normalizeVideoPath(href) {
+  var id = String(href || '').replace(/^https?:\/\/[^/]+/i, '').trim();
+  id = id.replace(/^\/click\/[^/]+\/video\//i, '/video/');
+  return id;
+}
+
+function searchUrl(query, page) {
+  var q = String(query || '').trim().toLowerCase().replace(/[^a-z0-9\s]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!q) q = String(query || '').trim().toLowerCase();
+  var encoded = encodeURIComponent(q).replace(/%20/g, '+');
+  var p = Number(page || 1);
+  if (p < 1) p = 1;
+  return BASE + '/search/video/' + encoded + p + '.html';
+}
+
 function parseVideos($) {
   var items = [];
   var seen = {};
   $('a[href*="/video/"]:has(img)').each(function (_, el) {
     var href = $(el).attr('href') || '';
     if (!href) return;
-    var id = href.replace(/^https?:\/\/[^/]+/i, '');
-    if (seen[id]) return;
+    var id = normalizeVideoPath(href);
+    if (!/^\/video\//i.test(id) || seen[id]) return;
     seen[id] = true;
     var img = $(el).find('img').first();
     var title = (img.attr('alt') || $(el).attr('title') || $(el).text() || '').replace(/\s+/g, ' ').trim();
@@ -50,6 +65,24 @@ function parseVideos($) {
     items.push({ id: id, title: title, poster: absUrl(img.attr('data-src') || img.attr('src') || '') });
   });
   return items;
+}
+
+function cleanKey(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+async function fetchVideoDetail(path) {
+  var norm = normalizeVideoPath(path);
+  var url = /^https?:\/\//i.test(norm) ? norm : BASE + (norm.charAt(0) === '/' ? norm : '/' + norm);
+  var res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
+  if (res.status !== 200 || !res.text) return null;
+  var $ = cheerio.load(res.text);
+  return {
+    path: norm,
+    name: ($('h1, .video-title, .title').first().text() || '').replace(/\s+/g, ' ').trim(),
+    poster: absUrl($('meta[property="og:image"]').attr('content') || $('video').attr('poster') || ''),
+    description: ($('meta[property="og:description"]').attr('content') || $('.video-description, .description').first().text() || '').replace(/\s+/g, ' ').trim()
+  };
 }
 
 async function getCatalog(args) {
@@ -65,7 +98,7 @@ async function getCatalog(args) {
     var pStr = page <= 1 ? '' : '-' + page;
     var catSlug = genre ? genreSlug(genre) : 'all';
     var url = search
-      ? BASE + '/search/videos/' + encodeURIComponent(search) + '/' + page + '.html'
+      ? searchUrl(search, page)
       : BASE + '/videos/straight/' + catSlug + '-' + (isLatest ? 'recent' : 'popular') + pStr + '.html';
     var res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
     if (res.status !== 200 || !res.text) return { metas: [] };
@@ -82,7 +115,7 @@ async function getCatalog(args) {
           continue;
         }
         var sm = {
-          id: 'series::' + encodeURIComponent(info.seriesName),
+          id: 'series::' + encodeURIComponent(info.seriesName) + '|' + encodeURIComponent(it.id),
           type: 'series',
           name: info.seriesName,
           poster: it.poster,
@@ -107,56 +140,92 @@ async function getMeta(args) {
   if (!id) return { meta: null };
 
   if (id.indexOf('series::') === 0) {
-    var seriesName = decodeURIComponent(id.slice(8)).trim();
-    var targetKey = seriesName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-    var sr = await http(BASE + '/search/videos/' + encodeURIComponent(seriesName) + '/1.html', { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
-    if (sr.status !== 200 || !sr.text) return { meta: null };
-    var $s = cheerio.load(sr.text);
-    var items = parseVideos($s);
+    var raw = id.slice(8);
+    var pipe = raw.indexOf('|');
+    var seriesName = decodeURIComponent(pipe >= 0 ? raw.slice(0, pipe) : raw).trim();
+    var fallbackPath = pipe >= 0 ? normalizeVideoPath(decodeURIComponent(raw.slice(pipe + 1))) : '';
+    var targetKey = cleanKey(seriesName);
+    var baseName = seriesName.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+    var baseKey = cleanKey(baseName);
+
+    var words = (baseName || seriesName).replace(/[^a-zA-Z0-9\s]+/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+    var queries = [words.join(' ')];
+    if (words.length > 3) queries.push(words.slice(0, 3).join(' '));
+    if (words.length > 2) queries.push(words.slice(0, 2).join(' '));
+
     var matched = [];
     var seen = {};
     var poster = '';
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i];
-      var info = parseSeriesInfo(it.title);
-      if (!info || info.seriesKey !== targetKey || seen[it.id]) continue;
-      seen[it.id] = true;
-      if (!poster && it.poster) poster = it.poster;
-      matched.push({
-        id: it.id,
-        title: 'Episode ' + info.epNum + (info.note ? ' (' + info.note + ')' : ''),
-        season: 1,
-        episode: info.epNum
-      });
+    for (var qi = 0; qi < queries.length && matched.length === 0; qi++) {
+      var sr = await http(searchUrl(queries[qi], 1), { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
+      if (sr.status !== 200 || !sr.text) continue;
+      var $s = cheerio.load(sr.text);
+      var items = parseVideos($s);
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (seen[it.id]) continue;
+        var info = parseSeriesInfo(it.title);
+        var itemKey = info ? info.seriesKey : '';
+        var itemBaseKey = info ? cleanKey(info.seriesName.replace(/\s*\([^)]*\)\s*/g, ' ')) : '';
+        var matchesSeries = info && (itemKey === targetKey || (baseKey && itemBaseKey === baseKey));
+        if (!matchesSeries) continue;
+        seen[it.id] = true;
+        if (!poster && it.poster) poster = it.poster;
+        matched.push({
+          id: it.id,
+          title: 'Episode ' + info.epNum + (info.note ? ' (' + info.note + ')' : ''),
+          overview: info.subtitle || undefined,
+          season: 1,
+          episode: info.epNum
+        });
+      }
     }
+
+    if (fallbackPath && /^\/video\//i.test(fallbackPath) && !seen[fallbackPath]) {
+      var fb = await fetchVideoDetail(fallbackPath);
+      if (fb) {
+        if (!poster && fb.poster) poster = fb.poster;
+        var fbInfo = parseSeriesInfo(fb.name);
+        var epNum = fbInfo ? fbInfo.epNum : 1;
+        matched.push({
+          id: fb.path,
+          title: 'Episode ' + epNum + (fbInfo && fbInfo.note ? ' (' + fbInfo.note + ')' : ''),
+          overview: fbInfo ? fbInfo.subtitle : undefined,
+          season: 1,
+          episode: epNum
+        });
+      }
+    }
+
     matched.sort(function (a, b) {
       if (a.episode !== b.episode) return a.episode - b.episode;
       return a.title.localeCompare(b.title);
     });
     if (!matched.length) return { meta: null };
+
+    var detail = await fetchVideoDetail(matched[0].id);
     return {
       meta: {
         id: id,
         type: 'series',
         name: seriesName,
-        poster: poster,
+        poster: poster || (detail && detail.poster) || '',
+        description: (detail && detail.description) || '',
         videos: matched
       }
     };
   }
 
-  var url = /^https?:\/\//i.test(id) ? id : BASE + (id.charAt(0) === '/' ? id : '/' + id);
-  var res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
-  if (res.status !== 200 || !res.text) return { meta: null };
-  var $ = cheerio.load(res.text);
+  var detail = await fetchVideoDetail(id);
+  if (!detail) return { meta: null };
   return {
     meta: {
-      id: id,
+      id: detail.path,
       type: 'movie',
-      name: ($('h1, .video-title, .title').first().text() || 'Video').trim(),
-      poster: absUrl($('meta[property="og:image"]').attr('content') || $('video').attr('poster') || ''),
-      description: ($('meta[property="og:description"]').attr('content') || '').trim(),
-      videos: [{ id: id, title: 'Full Video', season: 1, episode: 1 }]
+      name: detail.name || 'Video',
+      poster: detail.poster,
+      description: detail.description,
+      videos: [{ id: detail.path, title: 'Full Video', season: 1, episode: 1 }]
     }
   };
 }
@@ -164,6 +233,12 @@ async function getMeta(args) {
 async function getStreams(id) {
   try {
     var path = String(id || '').trim();
+    if (path.indexOf('series::') === 0) {
+      var m = await getMeta({ id: path });
+      if (!m || !m.meta || !m.meta.videos || !m.meta.videos.length) return [];
+      path = m.meta.videos[0].id;
+    }
+    path = normalizeVideoPath(path);
     var url = /^https?:\/\//i.test(path) ? path : BASE + (path.charAt(0) === '/' ? path : '/' + path);
     var res = await http(url, { headers: { 'User-Agent': UA, Referer: BASE + '/' } });
     if (res.status !== 200 || !res.text) return [];
@@ -182,8 +257,8 @@ async function getStreams(id) {
     var vsrc = $('video[src]').attr('src');
     if (vsrc) add(vsrc, 'HentaiCity MP4', 'mp4');
     var re = /(?:file|src|video_url|contentUrl)["']?\s*[:=]\s*["'](https?:\/\/[^"'\s<>]+\.(?:m3u8|mp4)[^"'\s<>]*)["']/gi;
-    var m;
-    while ((m = re.exec(res.text)) !== null) add(m[1].replace(/\\\//g, '/'), 'HentaiCity Stream');
+    var match;
+    while ((match = re.exec(res.text)) !== null) add(match[1].replace(/\\\//g, '/'), 'HentaiCity Stream');
     return streams;
   } catch (e) {
     return [];
